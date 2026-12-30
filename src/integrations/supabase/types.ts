@@ -204,6 +204,99 @@ export type Database = {
         }
         Relationships: []
       }
+      favorite_items: {
+        Row: {
+          created_at: string
+          id: string
+          list_id: string
+          product_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          list_id: string
+          product_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          list_id?: string
+          product_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "favorite_items_list_id_fkey"
+            columns: ["list_id"]
+            isOneToOne: false
+            referencedRelation: "favorite_lists"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      favorite_lists: {
+        Row: {
+          created_at: string
+          id: string
+          shop_id: string
+          token_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          shop_id: string
+          token_hash: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          shop_id?: string
+          token_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "favorite_lists_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "shops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      favorite_shares: {
+        Row: {
+          created_at: string
+          id: string
+          product_ids: NonNullable<Json>
+          shop_id: string
+          token_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          product_ids?: NonNullable<Json>
+          shop_id: string
+          token_hash: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          product_ids?: NonNullable<Json>
+          shop_id?: string
+          token_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "favorite_shares_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "shops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notification_preferences: {
         Row: {
           created_at: string

@@ -119,14 +119,14 @@ function PriceAlertPage() {
     if (rowId) {
       const { error } = await supabase
         .from("shop_apps")
-        .update({ enabled: active, settings: settings as unknown as Json })
+        .update({ enabled: active, settings: settings as unknown as NonNullable<Json> })
         .eq("id", rowId);
       if (error) toast.error(error.message);
       else toast.success("Opgeslagen");
     } else {
       const { data, error } = await supabase
         .from("shop_apps")
-        .insert({ shop_id: shopId, app_slug: APP_SLUG, enabled: active, settings: settings as unknown as Json })
+        .insert({ shop_id: shopId, app_slug: APP_SLUG, enabled: active, settings: settings as unknown as NonNullable<Json> })
         .select("id")
         .single();
       if (error) toast.error(error.message);

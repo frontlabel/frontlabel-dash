@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
   buildAgeVerificationScript,
+  buildFavoritesScript,
   buildBackInStockScript,
   buildPriceAlertScript,
   buildTileCalculatorScript,
@@ -46,7 +47,9 @@ export const Route = createFileRoute("/api/public/shoplabel.js")({
 
         for (const row of data) {
           const settings = (row.settings as Record<string, unknown>) ?? {};
-          if (row.app_slug === "age-verification") {
+          if (row.app_slug === "favorites") {
+            parts.push(`/* favorites */\n${buildFavoritesScript(settings, shopId, origin)}`);
+          } else if (row.app_slug === "age-verification") {
             parts.push(`/* age-verification */\n${buildAgeVerificationScript(settings)}`);
           } else if (row.app_slug === "back-in-stock") {
             parts.push(`/* back-in-stock */\n${buildBackInStockScript(settings, shopId, origin)}`);

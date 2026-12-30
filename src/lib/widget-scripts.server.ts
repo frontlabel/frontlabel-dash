@@ -569,3 +569,5 @@ export function buildTileCalculatorScript(rawSettings: Record<string, unknown>):
   });
 })();`;
 }
+
+export { buildFavoritesScript } from "./favorites-widget.server";

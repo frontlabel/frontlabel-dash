@@ -18,6 +18,7 @@ export interface AppDefinition {
 }
 
 export const APPS_CATALOG: AppDefinition[] = [
+  { slug: "favorites", name: "Favorieten", tagline: "Favorieten bewaren en delen zonder account", description: "Laat alle bezoekers producten bewaren met cookies en hun favorieten delen via een link.", category: "Conversie", status: "available" },
   {
     slug: "age-verification",
     name: "18+ Verificatie",
@@ -163,6 +164,7 @@ export function hexToRgba(hex: string, alpha: number): string {
 }
 /** Sub-tabbladen per app, gebruikt voor snelle navigatie in de zijbalk. */
 export const APP_TABS: Record<string, { id: string; label: string }[]> = {
+  favorites: [{ id: "settings", label: "Instellingen" }, { id: "display", label: "Weergave" }, { id: "preview", label: "Live voorbeeld" }],
   "age-verification": [
     { id: "algemeen", label: "Algemeen" },
     { id: "inhoud", label: "Inhoud" },

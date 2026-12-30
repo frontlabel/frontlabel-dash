@@ -1,0 +1,10 @@
+CREATE TABLE public.favorite_lists (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), shop_id uuid NOT NULL REFERENCES public.shops(id) ON DELETE CASCADE, token_hash text NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), UNIQUE(shop_id, token_hash));
+CREATE TABLE public.favorite_items (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), list_id uuid NOT NULL REFERENCES public.favorite_lists(id) ON DELETE CASCADE, product_id text NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), UNIQUE(list_id, product_id));
+CREATE TABLE public.favorite_shares (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), shop_id uuid NOT NULL REFERENCES public.shops(id) ON DELETE CASCADE, token_hash text NOT NULL UNIQUE, product_ids jsonb NOT NULL DEFAULT '[]'::jsonb, created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX favorite_lists_shop_idx ON public.favorite_lists(shop_id);
+CREATE INDEX favorite_items_list_idx ON public.favorite_items(list_id, created_at);
+CREATE INDEX favorite_shares_shop_idx ON public.favorite_shares(shop_id);
+GRANT ALL ON public.favorite_lists, public.favorite_items, public.favorite_shares TO service_role;
+ALTER TABLE public.favorite_lists ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.favorite_items ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.favorite_shares ENABLE ROW LEVEL SECURITY;

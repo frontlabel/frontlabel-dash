@@ -161,14 +161,14 @@ function AppSettingsPage() {
     if (rowId) {
       const { error } = await supabase
         .from("shop_apps")
-        .update({ enabled, settings: settings as unknown as Json })
+        .update({ enabled, settings: settings as unknown as NonNullable<Json> })
         .eq("id", rowId);
       if (error) toast.error(error.message);
       else setSavedAt(Date.now());
     } else {
       const { data, error } = await supabase
         .from("shop_apps")
-        .insert({ shop_id: shopId, app_slug: appSlug, enabled, settings: settings as unknown as Json })
+        .insert({ shop_id: shopId, app_slug: appSlug, enabled, settings: settings as unknown as NonNullable<Json> })
         .select("id")
         .single();
       if (error) toast.error(error.message);

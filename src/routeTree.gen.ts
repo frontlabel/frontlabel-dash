@@ -26,6 +26,7 @@ import { Route as AuthenticatedShopsShopIdRouteImport } from './routes/_authenti
 import { Route as AuthenticatedShopsNewRouteImport } from './routes/_authenticated/shops.new'
 import { Route as ApiAuthLightspeedRouteImport } from './routes/api/auth.lightspeed'
 import { Route as ApiPublicAgeVerificationDotjsRouteImport } from './routes/api/public/age-verification[.]js'
+import { Route as ApiPublicFavoritesRouteImport } from './routes/api/public/favorites'
 import { Route as ApiPublicShoplabelDotjsRouteImport } from './routes/api/public/shoplabel[.]js'
 import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
 import { Route as AuthenticatedShopsShopIdIndexRouteImport } from './routes/_authenticated/shops.$shopId.index'
@@ -41,6 +42,7 @@ import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/l
 import { Route as LovableEmailTransactionalSendRouteImport } from './routes/lovable/email/transactional/send'
 import { Route as AuthenticatedShopsShopIdAppsAppSlugRouteImport } from './routes/_authenticated/shops.$shopId.apps.$appSlug'
 import { Route as AuthenticatedShopsShopIdAppsBackInStockRouteImport } from './routes/_authenticated/shops.$shopId.apps.back-in-stock'
+import { Route as AuthenticatedShopsShopIdAppsFavoritesRouteImport } from './routes/_authenticated/shops.$shopId.apps.favorites'
 import { Route as AuthenticatedShopsShopIdAppsPriceAlertRouteImport } from './routes/_authenticated/shops.$shopId.apps.price-alert'
 import { Route as AuthenticatedShopsShopIdAppsProductOptimizerRouteImport } from './routes/_authenticated/shops.$shopId.apps.product-optimizer'
 import { Route as AuthenticatedShopsShopIdAppsTileCalculatorRouteImport } from './routes/_authenticated/shops.$shopId.apps.tile-calculator'
@@ -132,6 +134,11 @@ const ApiPublicAgeVerificationDotjsRoute =
     path: '/api/public/age-verification.js',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicFavoritesRoute = ApiPublicFavoritesRouteImport.update({
+  id: '/api/public/favorites',
+  path: '/api/public/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicShoplabelDotjsRoute = ApiPublicShoplabelDotjsRouteImport.update({
   id: '/api/public/shoplabel.js',
   path: '/api/public/shoplabel.js',
@@ -217,6 +224,12 @@ const AuthenticatedShopsShopIdAppsBackInStockRoute =
     path: '/back-in-stock',
     getParentRoute: () => AuthenticatedShopsShopIdAppsRoute,
   } as any)
+const AuthenticatedShopsShopIdAppsFavoritesRoute =
+  AuthenticatedShopsShopIdAppsFavoritesRouteImport.update({
+    id: '/favorites',
+    path: '/favorites',
+    getParentRoute: () => AuthenticatedShopsShopIdAppsRoute,
+  } as any)
 const AuthenticatedShopsShopIdAppsPriceAlertRoute =
   AuthenticatedShopsShopIdAppsPriceAlertRouteImport.update({
     id: '/price-alert',
@@ -253,6 +266,7 @@ export interface FileRoutesByFullPath {
   '/shops/new': typeof AuthenticatedShopsNewRoute
   '/api/auth/lightspeed': typeof ApiAuthLightspeedRoute
   '/api/public/age-verification.js': typeof ApiPublicAgeVerificationDotjsRoute
+  '/api/public/favorites': typeof ApiPublicFavoritesRoute
   '/api/public/shoplabel.js': typeof ApiPublicShoplabelDotjsRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/shops/$shopId/apps': typeof AuthenticatedShopsShopIdAppsRouteWithChildren
@@ -268,6 +282,7 @@ export interface FileRoutesByFullPath {
   '/shops/$shopId/': typeof AuthenticatedShopsShopIdIndexRoute
   '/shops/$shopId/apps/$appSlug': typeof AuthenticatedShopsShopIdAppsAppSlugRoute
   '/shops/$shopId/apps/back-in-stock': typeof AuthenticatedShopsShopIdAppsBackInStockRoute
+  '/shops/$shopId/apps/favorites': typeof AuthenticatedShopsShopIdAppsFavoritesRoute
   '/shops/$shopId/apps/price-alert': typeof AuthenticatedShopsShopIdAppsPriceAlertRoute
   '/shops/$shopId/apps/product-optimizer': typeof AuthenticatedShopsShopIdAppsProductOptimizerRoute
   '/shops/$shopId/apps/tile-calculator': typeof AuthenticatedShopsShopIdAppsTileCalculatorRoute
@@ -288,6 +303,7 @@ export interface FileRoutesByTo {
   '/shops/new': typeof AuthenticatedShopsNewRoute
   '/api/auth/lightspeed': typeof ApiAuthLightspeedRoute
   '/api/public/age-verification.js': typeof ApiPublicAgeVerificationDotjsRoute
+  '/api/public/favorites': typeof ApiPublicFavoritesRoute
   '/api/public/shoplabel.js': typeof ApiPublicShoplabelDotjsRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/shops/$shopId/apps': typeof AuthenticatedShopsShopIdAppsRouteWithChildren
@@ -303,6 +319,7 @@ export interface FileRoutesByTo {
   '/shops/$shopId': typeof AuthenticatedShopsShopIdIndexRoute
   '/shops/$shopId/apps/$appSlug': typeof AuthenticatedShopsShopIdAppsAppSlugRoute
   '/shops/$shopId/apps/back-in-stock': typeof AuthenticatedShopsShopIdAppsBackInStockRoute
+  '/shops/$shopId/apps/favorites': typeof AuthenticatedShopsShopIdAppsFavoritesRoute
   '/shops/$shopId/apps/price-alert': typeof AuthenticatedShopsShopIdAppsPriceAlertRoute
   '/shops/$shopId/apps/product-optimizer': typeof AuthenticatedShopsShopIdAppsProductOptimizerRoute
   '/shops/$shopId/apps/tile-calculator': typeof AuthenticatedShopsShopIdAppsTileCalculatorRoute
@@ -326,6 +343,7 @@ export interface FileRoutesById {
   '/_authenticated/shops/new': typeof AuthenticatedShopsNewRoute
   '/api/auth/lightspeed': typeof ApiAuthLightspeedRoute
   '/api/public/age-verification.js': typeof ApiPublicAgeVerificationDotjsRoute
+  '/api/public/favorites': typeof ApiPublicFavoritesRoute
   '/api/public/shoplabel.js': typeof ApiPublicShoplabelDotjsRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/_authenticated/shops/$shopId/apps': typeof AuthenticatedShopsShopIdAppsRouteWithChildren
@@ -341,6 +359,7 @@ export interface FileRoutesById {
   '/_authenticated/shops/$shopId/': typeof AuthenticatedShopsShopIdIndexRoute
   '/_authenticated/shops/$shopId/apps/$appSlug': typeof AuthenticatedShopsShopIdAppsAppSlugRoute
   '/_authenticated/shops/$shopId/apps/back-in-stock': typeof AuthenticatedShopsShopIdAppsBackInStockRoute
+  '/_authenticated/shops/$shopId/apps/favorites': typeof AuthenticatedShopsShopIdAppsFavoritesRoute
   '/_authenticated/shops/$shopId/apps/price-alert': typeof AuthenticatedShopsShopIdAppsPriceAlertRoute
   '/_authenticated/shops/$shopId/apps/product-optimizer': typeof AuthenticatedShopsShopIdAppsProductOptimizerRoute
   '/_authenticated/shops/$shopId/apps/tile-calculator': typeof AuthenticatedShopsShopIdAppsTileCalculatorRoute
@@ -364,6 +383,7 @@ export interface FileRouteTypes {
     | '/shops/new'
     | '/api/auth/lightspeed'
     | '/api/public/age-verification.js'
+    | '/api/public/favorites'
     | '/api/public/shoplabel.js'
     | '/lovable/email/suppression'
     | '/shops/$shopId/apps'
@@ -379,6 +399,7 @@ export interface FileRouteTypes {
     | '/shops/$shopId/'
     | '/shops/$shopId/apps/$appSlug'
     | '/shops/$shopId/apps/back-in-stock'
+    | '/shops/$shopId/apps/favorites'
     | '/shops/$shopId/apps/price-alert'
     | '/shops/$shopId/apps/product-optimizer'
     | '/shops/$shopId/apps/tile-calculator'
@@ -399,6 +420,7 @@ export interface FileRouteTypes {
     | '/shops/new'
     | '/api/auth/lightspeed'
     | '/api/public/age-verification.js'
+    | '/api/public/favorites'
     | '/api/public/shoplabel.js'
     | '/lovable/email/suppression'
     | '/shops/$shopId/apps'
@@ -414,6 +436,7 @@ export interface FileRouteTypes {
     | '/shops/$shopId'
     | '/shops/$shopId/apps/$appSlug'
     | '/shops/$shopId/apps/back-in-stock'
+    | '/shops/$shopId/apps/favorites'
     | '/shops/$shopId/apps/price-alert'
     | '/shops/$shopId/apps/product-optimizer'
     | '/shops/$shopId/apps/tile-calculator'
@@ -436,6 +459,7 @@ export interface FileRouteTypes {
     | '/_authenticated/shops/new'
     | '/api/auth/lightspeed'
     | '/api/public/age-verification.js'
+    | '/api/public/favorites'
     | '/api/public/shoplabel.js'
     | '/lovable/email/suppression'
     | '/_authenticated/shops/$shopId/apps'
@@ -451,6 +475,7 @@ export interface FileRouteTypes {
     | '/_authenticated/shops/$shopId/'
     | '/_authenticated/shops/$shopId/apps/$appSlug'
     | '/_authenticated/shops/$shopId/apps/back-in-stock'
+    | '/_authenticated/shops/$shopId/apps/favorites'
     | '/_authenticated/shops/$shopId/apps/price-alert'
     | '/_authenticated/shops/$shopId/apps/product-optimizer'
     | '/_authenticated/shops/$shopId/apps/tile-calculator'
@@ -465,6 +490,7 @@ export interface RootRouteChildren {
   EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
   ApiAuthLightspeedRoute: typeof ApiAuthLightspeedRoute
   ApiPublicAgeVerificationDotjsRoute: typeof ApiPublicAgeVerificationDotjsRoute
+  ApiPublicFavoritesRoute: typeof ApiPublicFavoritesRoute
   ApiPublicShoplabelDotjsRoute: typeof ApiPublicShoplabelDotjsRoute
   LovableEmailSuppressionRoute: typeof LovableEmailSuppressionRoute
   ApiPublicAuthLightspeedRoute: typeof ApiPublicAuthLightspeedRoute
@@ -599,6 +625,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAgeVerificationDotjsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/favorites': {
+      id: '/api/public/favorites'
+      path: '/api/public/favorites'
+      fullPath: '/api/public/favorites'
+      preLoaderRoute: typeof ApiPublicFavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/shoplabel.js': {
       id: '/api/public/shoplabel.js'
       path: '/api/public/shoplabel.js'
@@ -704,6 +737,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedShopsShopIdAppsBackInStockRouteImport
       parentRoute: typeof AuthenticatedShopsShopIdAppsRoute
     }
+    '/_authenticated/shops/$shopId/apps/favorites': {
+      id: '/_authenticated/shops/$shopId/apps/favorites'
+      path: '/favorites'
+      fullPath: '/shops/$shopId/apps/favorites'
+      preLoaderRoute: typeof AuthenticatedShopsShopIdAppsFavoritesRouteImport
+      parentRoute: typeof AuthenticatedShopsShopIdAppsRoute
+    }
     '/_authenticated/shops/$shopId/apps/price-alert': {
       id: '/_authenticated/shops/$shopId/apps/price-alert'
       path: '/price-alert'
@@ -742,6 +782,7 @@ const AuthenticatedAppsRouteWithChildren =
 interface AuthenticatedShopsShopIdAppsRouteChildren {
   AuthenticatedShopsShopIdAppsAppSlugRoute: typeof AuthenticatedShopsShopIdAppsAppSlugRoute
   AuthenticatedShopsShopIdAppsBackInStockRoute: typeof AuthenticatedShopsShopIdAppsBackInStockRoute
+  AuthenticatedShopsShopIdAppsFavoritesRoute: typeof AuthenticatedShopsShopIdAppsFavoritesRoute
   AuthenticatedShopsShopIdAppsPriceAlertRoute: typeof AuthenticatedShopsShopIdAppsPriceAlertRoute
   AuthenticatedShopsShopIdAppsProductOptimizerRoute: typeof AuthenticatedShopsShopIdAppsProductOptimizerRoute
   AuthenticatedShopsShopIdAppsTileCalculatorRoute: typeof AuthenticatedShopsShopIdAppsTileCalculatorRoute
@@ -753,6 +794,8 @@ const AuthenticatedShopsShopIdAppsRouteChildren: AuthenticatedShopsShopIdAppsRou
       AuthenticatedShopsShopIdAppsAppSlugRoute,
     AuthenticatedShopsShopIdAppsBackInStockRoute:
       AuthenticatedShopsShopIdAppsBackInStockRoute,
+    AuthenticatedShopsShopIdAppsFavoritesRoute:
+      AuthenticatedShopsShopIdAppsFavoritesRoute,
     AuthenticatedShopsShopIdAppsPriceAlertRoute:
       AuthenticatedShopsShopIdAppsPriceAlertRoute,
     AuthenticatedShopsShopIdAppsProductOptimizerRoute:
@@ -817,6 +860,7 @@ const rootRouteChildren: RootRouteChildren = {
   EmailUnsubscribeRoute: EmailUnsubscribeRoute,
   ApiAuthLightspeedRoute: ApiAuthLightspeedRoute,
   ApiPublicAgeVerificationDotjsRoute: ApiPublicAgeVerificationDotjsRoute,
+  ApiPublicFavoritesRoute: ApiPublicFavoritesRoute,
   ApiPublicShoplabelDotjsRoute: ApiPublicShoplabelDotjsRoute,
   LovableEmailSuppressionRoute: LovableEmailSuppressionRoute,
   ApiPublicAuthLightspeedRoute: ApiPublicAuthLightspeedRoute,

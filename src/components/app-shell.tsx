@@ -106,7 +106,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       setInstalled({});
       return;
     }
-    supabase
+    const refreshApps = () => { supabase
       .from("shop_apps")
       .select("app_slug,enabled")
       .eq("shop_id", appShopId)
@@ -116,7 +116,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           map[row.app_slug] = row.enabled;
         }
         setInstalled(map);
-      });
+      }); };
+    refreshApps();
+    window.addEventListener("shoplabel:apps-changed", refreshApps);
+    return () => window.removeEventListener("shoplabel:apps-changed", refreshApps);
   }, [appShopId]);
 
 
