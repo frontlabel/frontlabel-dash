@@ -1,6 +1,7 @@
-# Favorieten zonder account
+# Aparte Shoplabel-app: Favorieten
 
 ## Doel
+Maak Favorieten als zelfstandige app binnen Shoplabel, afzonderlijk te installeren, aan te zetten en te configureren per shop, net als de andere apps.
 Alle webshopbezoekers kunnen producten toevoegen aan favorieten zonder in te loggen of een account aan te maken. Dit geldt ook voor bezoekers die al ingelogd zijn. Favorieten zijn te bekijken in een zijpaneel of popup én via een instelbare favorietenpagina in de webshop. Een deelbare link toont de geselecteerde producten aan anderen.
 
 ## Aansluiting op het project
@@ -12,6 +13,7 @@ De gecontroleerde appcatalogus bevat nog geen Favorieten-app. Het bestaande wink
    - Stel vast welke links en gebeurtenissen het accountscherm openen, zodat de nieuwe functie deze overneemt zonder winkelmand of andere links te beïnvloeden.
 
 2. **Favorieten-app toevoegen**
+   - Een zelfstandige app met eigen installatie, aan/uit-status en instellingen per shop; geen onderdeel van Product Optimizer of een andere app.
    - Nederlandstalige beheerpagina met Instellingen, Weergave en Live voorbeeld, inclusief vaste Opslaan-knop onderaan.
    - Voeg de app toe aan het appoverzicht en de zijbalk met de bestaande indicatie voor geïnstalleerd/actief.
    - Instellingen voor zijpaneel of popup, teksten, kleuren en een optioneel eigen favorietenpagina-adres.
