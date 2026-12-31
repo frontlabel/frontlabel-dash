@@ -4,5 +4,9 @@
 - [x] Calculator: categorie-/productselectie, uitsluitingen en winkelscript aansluiten.
 - [x] Regels testen en desktop-/telefoonschermen controleren.
 
+## Inline-calculator
+- [x] Inline-keuze, winkelscript en live voorbeeld toevoegen.
+- [x] Inline, Popup, Drawer en productuitsluitingen testen op desktop en telefoon.
+
 ## Wacht op eigenaar
 - [ ] Eigen favorietenpagina in de webshop controleren: wacht op het aanmaken van deze optionele pagina door de eigenaar.

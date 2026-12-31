@@ -52,7 +52,7 @@ interface FloorCalculatorSettings {
   currencySymbol: string;
   heading: string;
   intro: string;
-  displayMode: "popup" | "drawer";
+  displayMode: "popup" | "drawer" | "inline";
 }
 
 const DEFAULTS: FloorCalculatorSettings = {
@@ -321,6 +321,7 @@ function WidgetTab({
               <Textarea id="intro" rows={3} value={settings.intro} onChange={(e) => update("intro", e.target.value)} />
             </div>
             <DisplayModeField
+              allowInline
               value={settings.displayMode}
               onChange={(v) => update("displayMode", v)}
             />
@@ -604,30 +605,13 @@ function PreviewTab({ settings }: { settings: FloorCalculatorSettings }) {
   const fmt = (n: number) => n.toFixed(2).replace(".", ",");
   const fmtInt = (n: number) => String(Math.ceil(n));
 
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-6">
+  const calculatorPreview = (
       <div>
-        <SectionLabel>Knop op productpagina</SectionLabel>
-        <SectionCard className="p-5">
-          <div className="rounded-md border border-border bg-background p-5 space-y-3">
-            <div className="font-semibold text-base">Sample {settings.productName}</div>
-            <div className="text-sm text-muted-foreground">{settings.currencySymbol}34,95 per m²</div>
-            <button
-              type="button"
-              className="w-full rounded-md py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
-              style={{ backgroundColor: settings.buttonColor }}
-            >
-              <Calculator className="inline h-4 w-4 mr-1" />
-              {settings.buttonText}
-            </button>
-          </div>
-        </SectionCard>
-      </div>
-
-      <div>
-        <SectionLabel>Berekening (zoals bezoeker ziet)</SectionLabel>
+        <SectionLabel>{settings.displayMode === "inline" ? "Inline op de productpagina" : settings.displayMode === "drawer" ? "Berekening in drawer" : "Berekening in popup"}</SectionLabel>
         <SectionCard className="p-5 space-y-4">
-          <div className="grid grid-cols-2 gap-3">
+          <h3 className="text-lg font-semibold">{settings.heading}</h3>
+          <p className="text-sm text-muted-foreground">{settings.intro}</p>
+          <div className={cn("grid gap-3", settings.displayMode === "inline" ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2")}>
             <div className="space-y-1.5">
               <Label className="text-xs">Lengte (m)</Label>
               <Input value={length} onChange={(e) => setLength(e.target.value)} />
@@ -715,6 +699,28 @@ function PreviewTab({ settings }: { settings: FloorCalculatorSettings }) {
           </div>
         </SectionCard>
       </div>
+  );
+  return (
+    <div className={cn("grid grid-cols-1 gap-6", settings.displayMode !== "inline" && "lg:grid-cols-[1fr_1.2fr]")}>
+      <div>
+        <SectionLabel>{settings.displayMode === "inline" ? "Productpagina met inline calculator" : "Knop op productpagina"}</SectionLabel>
+        <SectionCard className="p-5">
+          <div className="rounded-md border border-border bg-background p-5 space-y-3">
+            <div className="font-semibold text-base">Sample {settings.productName}</div>
+            <div className="text-sm text-muted-foreground">{settings.currencySymbol}34,95 per m²</div>
+            {settings.displayMode !== "inline" && <button
+              type="button"
+              className="w-full rounded-md py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+              style={{ backgroundColor: settings.buttonColor }}
+            >
+              <Calculator className="inline h-4 w-4 mr-1" />
+              {settings.buttonText}
+            </button>}
+          </div>
+        </SectionCard>
+        {settings.displayMode === "inline" && calculatorPreview}
+      </div>
+      {settings.displayMode !== "inline" && calculatorPreview}
     </div>
   );
 }

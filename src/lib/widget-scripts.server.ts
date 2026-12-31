@@ -405,7 +405,7 @@ const TC_DEFAULTS = {
   currencySymbol: "\u20ac",
   heading: "Hoeveel heb je nodig?",
   intro: "Vul de afmetingen van je ruimte in. We berekenen direct hoeveel je nodig hebt, inclusief marge voor snijverlies.",
-  displayMode: "popup" as "popup" | "drawer",
+  displayMode: "popup" as "popup" | "drawer" | "inline",
 };
 
 export function buildTileCalculatorScript(rawSettings: Record<string, unknown>, shopId = "", origin = ""): string {
@@ -524,35 +524,42 @@ export function buildTileCalculatorScript(rawSettings: Record<string, unknown>, 
       +".slbl-tc-ov.slbl-drawer{justify-content:flex-end;padding:0;background:rgba(15,23,42,.45)}"
       +".slbl-tc-ov.slbl-drawer .slbl-tc-md{max-width:540px;width:100%;height:100%;max-height:100%;border-radius:0;padding:56px 40px 40px;overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.25);animation:slbl-tc-slide .28s ease-out}"
       +"@keyframes slbl-tc-slide{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}"
+      +".slbl-tc-inline{max-width:none;box-sizing:border-box;box-shadow:none;border:1px solid #e5e7eb;padding:24px;margin-top:16px;text-align:left;font:inherit}"
+      +".slbl-tc-field{min-width:0}.slbl-tc-md{box-sizing:border-box}.slbl-tc-inline h3{margin-top:0}"
+      +"@media(max-width:480px){.slbl-tc-inline{padding:18px}.slbl-tc-inline .slbl-tc-grid{grid-template-columns:1fr}.slbl-tc-res-row{gap:12px}}"
       +"html.slbl-tc-locked,body.slbl-tc-locked{overflow:hidden!important}";
     var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
     var wrap=document.createElement("div");wrap.className="slbl-tc-wrap";
-    var btn=document.createElement("button");btn.type="button";btn.className="slbl-tc-btn";btn.textContent=s.buttonText;
-    wrap.appendChild(btn);
+
     if(anchor.after){anchor.el.parentNode.insertBefore(wrap,anchor.el.nextSibling);}
     else{anchor.el.appendChild(wrap);}
-    btn.addEventListener("click",function(){
+    function mountCalculator(inline){
       var ov=document.createElement("div");ov.className="slbl-tc-ov";
       if(s.displayMode==="drawer")ov.className+=" slbl-drawer";
-      var md=document.createElement("div");md.className="slbl-tc-md";md.setAttribute("role","dialog");md.setAttribute("aria-modal","true");
-      md.innerHTML='<button type="button" class="slbl-tc-x" aria-label="Sluiten">&times;</button>'
+      var md=document.createElement("div");md.className="slbl-tc-md";
+      if(inline){md.className+=" slbl-tc-inline";md.setAttribute("role","region");md.setAttribute("aria-label",s.heading);}
+      else{md.setAttribute("role","dialog");md.setAttribute("aria-label",s.heading);md.setAttribute("aria-modal","true");}
+      md.innerHTML=(inline?'':'<button type="button" class="slbl-tc-x" aria-label="Sluiten">&times;</button>')
         +'<h3>'+s.heading+'</h3>'
         +'<p>'+s.intro+'</p>'
         +'<div class="slbl-tc-grid">'
-        +'<div class="slbl-tc-field"><label>Lengte (m)</label><input type="text" inputmode="decimal" class="slbl-tc-inp slbl-tc-len" placeholder="bv. 4,5"></div>'
-        +'<div class="slbl-tc-field"><label>Breedte (m)</label><input type="text" inputmode="decimal" class="slbl-tc-inp slbl-tc-wid" placeholder="bv. 3,2"></div>'
-        +'<div class="slbl-tc-field"><label>Snijverlies (%)</label><input type="number" min="0" max="50" class="slbl-tc-inp slbl-tc-mar" value="'+s.marginPct+'"></div>'
-        +'<div class="slbl-tc-field"><label>Product</label><input type="text" class="slbl-tc-inp slbl-tc-info" value="'+infoLabel()+'" disabled></div>'
+        +'<div class="slbl-tc-field"><label for="slbl-tc-len">Lengte (m)</label><input id="slbl-tc-len" type="text" inputmode="decimal" class="slbl-tc-inp slbl-tc-len" placeholder="bv. 4,5"></div>'
+        +'<div class="slbl-tc-field"><label for="slbl-tc-wid">Breedte (m)</label><input id="slbl-tc-wid" type="text" inputmode="decimal" class="slbl-tc-inp slbl-tc-wid" placeholder="bv. 3,2"></div>'
+        +'<div class="slbl-tc-field"><label for="slbl-tc-mar">Snijverlies (%)</label><input id="slbl-tc-mar" type="number" min="0" max="50" class="slbl-tc-inp slbl-tc-mar" value="'+s.marginPct+'"></div>'
+        +'<div class="slbl-tc-field"><label for="slbl-tc-info">Product</label><input id="slbl-tc-info" type="text" class="slbl-tc-inp slbl-tc-info" value="'+infoLabel()+'" disabled></div>'
         +'</div>'
         +'<button type="button" class="slbl-tc-btn slbl-tc-calc">Bereken</button>'
         +'<div class="slbl-tc-res" style="display:none"></div>'
         +'<div class="slbl-tc-foot">Built with <strong>shoplabel</strong></div>';
-      ov.appendChild(md);
-      (document.body||document.documentElement).appendChild(ov);
-      document.documentElement.classList.add("slbl-tc-locked");document.body&&document.body.classList.add("slbl-tc-locked");
-      function close(){document.documentElement.classList.remove("slbl-tc-locked");document.body&&document.body.classList.remove("slbl-tc-locked");ov.remove();}
-      md.querySelector(".slbl-tc-x").addEventListener("click",close);
-      ov.addEventListener("click",function(e){if(e.target===ov)close();});
+      if(inline){wrap.appendChild(md);}
+      else{
+        ov.appendChild(md);
+        (document.body||document.documentElement).appendChild(ov);
+        document.documentElement.classList.add("slbl-tc-locked");document.body&&document.body.classList.add("slbl-tc-locked");
+        function close(){document.documentElement.classList.remove("slbl-tc-locked");document.body&&document.body.classList.remove("slbl-tc-locked");ov.remove();btn.focus();}
+        md.querySelector(".slbl-tc-x").addEventListener("click",close);
+        ov.addEventListener("click",function(e){if(e.target===ov)close();});
+      }
 
       md.querySelector(".slbl-tc-calc").addEventListener("click",function(){
         var L=parseNum(md.querySelector(".slbl-tc-len").value);
@@ -587,8 +594,16 @@ export function buildTileCalculatorScript(rawSettings: Record<string, unknown>, 
         }
         res.style.display="block";res.innerHTML=rows;
       });
-    });
+    }
+    var btn;
+    if(s.displayMode==="inline")mountCalculator(true);
+    else{
+      btn=document.createElement("button");btn.type="button";btn.className="slbl-tc-btn";btn.textContent=s.buttonText;
+      wrap.appendChild(btn);
+      btn.addEventListener("click",function(){mountCalculator(false);});
+    }
   }
+
   ready(function(){
     var anchor=findAnchor();if(!anchor)return;
     var t=s.targeting;
