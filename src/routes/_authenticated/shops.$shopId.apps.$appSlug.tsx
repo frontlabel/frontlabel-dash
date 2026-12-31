@@ -26,13 +26,14 @@ import {
 import type { Json } from "@/integrations/supabase/types";
 import { AgeVerificationPreview } from "@/components/age-verification-preview";
 import { SectionCard } from "@/components/section-card";
+import { ComingSoonApp } from "@/components/coming-soon-app";
 import { Save, ChevronRight, LayoutGrid, X, Zap } from "lucide-react";
 import { useShellHeader } from "@/components/shell-header-context";
 
 export const Route = createFileRoute("/_authenticated/shops/$shopId/apps/$appSlug")({
   validateSearch: (s: Record<string, unknown>): { tab?: string } =>
     typeof s["tab"] === "string" ? { tab: s["tab"] as string } : {},
-  component: AppSettingsPage,
+  component: AppRoutePage,
 });
 
 interface ShopAppRow {
@@ -77,6 +78,16 @@ function FormRow({
       <div className="space-y-6">{children}</div>
     </SectionCard>
   );
+}
+
+/** Alleen 18+ Verificatie gebruikt dit formulier; andere apps zonder eigen pagina krijgen de lege opzet. */
+function AppRoutePage() {
+  const { shopId, appSlug } = Route.useParams();
+  const { tab } = Route.useSearch();
+  if (appSlug !== "age-verification" && getApp(appSlug)) {
+    return <ComingSoonApp shopId={shopId} slug={appSlug} tab={tab} />;
+  }
+  return <AppSettingsPage />;
 }
 
 function AppSettingsPage() {
