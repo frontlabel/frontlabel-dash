@@ -50,6 +50,9 @@ export function ComingSoonApp({
         </span>
       </div>
       {app?.tagline && <p className="mt-1 text-sm text-muted-foreground">{app.tagline}</p>}
+      {app?.priceNote && (
+        <p className="mt-2 text-sm font-medium text-foreground">{app.priceNote}</p>
+      )}
 
       {tabs.length > 0 && (
         <div className="mt-6 flex gap-6 overflow-x-auto border-b border-border">

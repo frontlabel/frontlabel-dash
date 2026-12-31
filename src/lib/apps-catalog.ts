@@ -15,6 +15,8 @@ export interface AppDefinition {
   category: string;
   status: "available" | "coming-soon";
   image?: string;
+  /** Prijsregel die op de lege opzet onder de ondertitel staat. */
+  priceNote?: string;
 }
 
 export const APPS_CATALOG: AppDefinition[] = [
@@ -37,6 +39,41 @@ export const APPS_CATALOG: AppDefinition[] = [
     category: "Conversie",
     status: "available",
     image: backInStockAsset.url,
+  },
+  {
+    slug: "conversion-boost",
+    name: "Conversie-bundel",
+    tagline: "Swatches, sticky bestelknop, verzendbalk, cart-upsell en levertijd in één licht script",
+    description: "Binnenkort beschikbaar.",
+    category: "Conversie",
+    status: "coming-soon",
+    priceNote: "€ 19 per maand",
+  },
+  {
+    slug: "service-addons",
+    name: "Diensten bijboeken",
+    tagline: "Montage, installatie of garantie als helder blok op de productpagina en in de winkelwagen",
+    description: "Binnenkort beschikbaar.",
+    category: "Conversie",
+    status: "coming-soon",
+    priceNote: "€ 29 per maand",
+  },
+  {
+    slug: "specs-compare",
+    name: "Specs en vergelijken",
+    tagline: "Specificatietabel, FAQ per product en vergelijken",
+    description: "Binnenkort beschikbaar.",
+    category: "Content",
+    status: "coming-soon",
+    priceNote: "Inclusief eenmalige inrichting",
+  },
+  {
+    slug: "search-filter",
+    name: "Zoeken en filteren",
+    tagline: "Instant search met typfouttolerantie en slimmere filters",
+    description: "Binnenkort beschikbaar.",
+    category: "Merchandising",
+    status: "coming-soon",
   },
   {
     slug: "filter-by-stock",
@@ -236,6 +273,37 @@ export const APP_TABS: Record<string, { id: string; label: string }[]> = {
     { id: "products", label: "Productreviews" },
     { id: "shop", label: "Shopreviews" },
     { id: "email", label: "E-mail uitnodiging" },
+    { id: "settings", label: "Instellingen" },
+  ],
+  "conversion-boost": [
+    { id: "overview", label: "Overzicht" },
+    { id: "swatches", label: "Swatches" },
+    { id: "sticky", label: "Sticky bestelknop" },
+    { id: "shipping", label: "Verzendbalk" },
+    { id: "upsell", label: "Cart-upsell" },
+    { id: "delivery", label: "Levertijd" },
+    { id: "settings", label: "Instellingen" },
+  ],
+  "service-addons": [
+    { id: "overview", label: "Overzicht" },
+    { id: "services", label: "Diensten" },
+    { id: "product", label: "Productpagina" },
+    { id: "cart", label: "Winkelwagen" },
+    { id: "settings", label: "Instellingen" },
+  ],
+  "specs-compare": [
+    { id: "overview", label: "Overzicht" },
+    { id: "specs", label: "Specificaties" },
+    { id: "faq", label: "FAQ per product" },
+    { id: "compare", label: "Vergelijken" },
+    { id: "structured", label: "Structured data" },
+    { id: "settings", label: "Instellingen" },
+  ],
+  "search-filter": [
+    { id: "overview", label: "Overzicht" },
+    { id: "search", label: "Zoeken" },
+    { id: "filters", label: "Filters" },
+    { id: "display", label: "Weergave" },
     { id: "settings", label: "Instellingen" },
   ],
   "smart-faq": [
