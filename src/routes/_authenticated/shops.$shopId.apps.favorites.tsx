@@ -94,7 +94,7 @@ function FavoritesPage() {
   ];
   return (
     <div className="mx-auto max-w-6xl px-6 py-8 pb-28">
-      <h1 className="text-2xl font-bold">Favorieten</h1>
+      <h1 className="text-3xl sm:text-4xl font-semibold">Favorieten</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         Producten bewaren en delen, zonder account. Voor alle bezoekers van je webshop.
       </p>

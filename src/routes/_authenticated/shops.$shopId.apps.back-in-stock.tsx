@@ -49,6 +49,7 @@ import {
 export const Route = createFileRoute(
   "/_authenticated/shops/$shopId/apps/back-in-stock",
 )({
+  head: () => ({ meta: [{ title: "Shoplabel — Appbeheer" }, { name: "description", content: "Beheer je apps en gekoppelde webshops met Shoplabel." }, { property: "og:title", content: "Shoplabel — Appbeheer" }, { property: "og:description", content: "Beheer je apps en gekoppelde webshops met Shoplabel." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   validateSearch: (s: Record<string, unknown>): { tab?: string } =>
     typeof s["tab"] === "string" ? { tab: s["tab"] as string } : {},
   component: BackInStockPage,
@@ -245,7 +246,7 @@ function BackInStockPage() {
   return (
     <div className="max-w-6xl mx-auto pb-16">
       <div className="px-6 pt-8">
-        <h1 className="text-2xl font-bold tracking-tight">Terug-op-voorraad meldingen</h1>
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">Terug-op-voorraad meldingen</h1>
         <p className="text-sm text-muted-foreground mt-1">
           Zet uitverkochte producten om in teruggewonnen omzet.
         </p>
@@ -279,7 +280,7 @@ function BackInStockPage() {
             <MetricCard
               label="Teruggewonnen omzet"
               value="€3,450"
-              valueClassName="text-emerald-600"
+              valueClassName="text-success-foreground"
               badge="+12% deze maand"
               badgeTone="success"
               icon={<TrendingUp className="h-4 w-4" />}
@@ -492,7 +493,7 @@ function BackInStockPage() {
             <div>
               <SectionLabel>Voorbeeld</SectionLabel>
               <SectionCard className="p-5">
-                <div className="rounded-lg border border-border overflow-hidden bg-background shadow-sm">
+                <div className="rounded-lg border border-border overflow-hidden bg-background shadow-none">
                   <div
                     className="h-2"
                     style={{ backgroundColor: brandColor }}
@@ -632,7 +633,7 @@ function MetricCard({
           <span
             className={
               badgeTone === "success"
-                ? "text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700"
+                ? "text-xs font-medium px-2 py-0.5 rounded-full bg-success/10 text-success-foreground"
                 : "text-xs font-medium px-2 py-0.5 rounded-full bg-muted text-muted-foreground"
             }
           >
@@ -647,7 +648,7 @@ function MetricCard({
 function StatusBadge({ status }: { status: "pending" | "notified" | "purchased" | "cancelled" }) {
   const styles =
     status === "purchased"
-      ? "bg-emerald-100 text-emerald-700"
+      ? "bg-success/10 text-success-foreground"
       : status === "notified"
         ? "bg-blue-100 text-blue-700"
         : status === "cancelled"

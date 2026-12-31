@@ -46,6 +46,7 @@ import {
 export const Route = createFileRoute(
   "/_authenticated/shops/$shopId/apps/price-alert",
 )({
+  head: () => ({ meta: [{ title: "Shoplabel — Appbeheer" }, { name: "description", content: "Beheer je apps en gekoppelde webshops met Shoplabel." }, { property: "og:title", content: "Shoplabel — Appbeheer" }, { property: "og:description", content: "Beheer je apps en gekoppelde webshops met Shoplabel." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   validateSearch: (s: Record<string, unknown>): { tab?: string } =>
     typeof s["tab"] === "string" ? { tab: s["tab"] as string } : {},
   component: PriceAlertPage,
@@ -233,7 +234,7 @@ function PriceAlertPage() {
   return (
     <div className="max-w-6xl mx-auto pb-16">
       <div className="px-6 pt-8">
-        <h1 className="text-2xl font-bold tracking-tight">Price alert</h1>
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">Price alert</h1>
         <p className="text-sm text-muted-foreground mt-1">
           Bezoekers laten een streefprijs achter en krijgen automatisch een mail zodra de prijs hieraan voldoet.
         </p>
@@ -277,7 +278,7 @@ function PriceAlertPage() {
               <MetricCard
                 label="Geconverteerd naar koop"
                 value={String(alerts.filter((a) => a.status === "purchased").length)}
-                valueClassName="text-emerald-600"
+                valueClassName="text-success-foreground"
                 icon={<TrendingDown className="h-4 w-4" />}
               />
             </div>
@@ -499,7 +500,7 @@ function PriceAlertPage() {
             <div>
               <SectionLabel>Voorbeeld</SectionLabel>
               <SectionCard className="p-5">
-                <div className="rounded-lg border border-border overflow-hidden bg-background shadow-sm">
+                <div className="rounded-lg border border-border overflow-hidden bg-background shadow-none">
                   <div className="h-2" style={{ backgroundColor: brandColor }} />
                   <div className="p-6 space-y-4">
                     <div className="text-xs text-muted-foreground">
@@ -511,7 +512,7 @@ function PriceAlertPage() {
                     <div className="space-y-1">
                       <div className="font-semibold text-lg">Runner 2024</div>
                       <div className="flex items-baseline gap-2">
-                        <div className="text-sm font-medium text-emerald-600">{currencySymbol}99,00</div>
+                        <div className="text-sm font-medium text-success-foreground">{currencySymbol}99,00</div>
                         <div className="text-xs text-muted-foreground line-through">{currencySymbol}129,00</div>
                       </div>
                       <div className="text-xs text-muted-foreground">
@@ -646,7 +647,7 @@ function MetricCard({
           <span
             className={
               badgeTone === "success"
-                ? "text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700"
+                ? "text-xs font-medium px-2 py-0.5 rounded-full bg-success/10 text-success-foreground"
                 : "text-xs font-medium px-2 py-0.5 rounded-full bg-muted text-muted-foreground"
             }
           >
@@ -661,7 +662,7 @@ function MetricCard({
 function StatusBadge({ status }: { status: "pending" | "notified" | "purchased" | "cancelled" }) {
   const styles =
     status === "purchased"
-      ? "bg-emerald-100 text-emerald-700"
+      ? "bg-success/10 text-success-foreground"
       : status === "notified"
         ? "bg-blue-100 text-blue-700"
         : status === "cancelled"

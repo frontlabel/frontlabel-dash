@@ -192,7 +192,7 @@ function DashboardPage() {
                       <div className="flex items-center gap-2">
                         <span className="font-semibold text-foreground truncate">{s.name}</span>
                         {s.status === "connected" || s.status === "active" ? (
-                          <Badge variant="secondary" className="bg-emerald-100 text-emerald-700 border-0 gap-1">
+                          <Badge variant="secondary" className="bg-success/10 text-success-foreground border-0 gap-1">
                             <CheckCircle2 className="h-3 w-3" /> Verbonden
                           </Badge>
                         ) : (
@@ -292,14 +292,14 @@ function RevenueCard() {
     <SectionCard className="p-6 flex flex-col">
       <div className="flex items-start justify-between">
         <h2 className="text-sm font-semibold text-foreground">Totale Gegenereerde Omzet</h2>
-        <div className="rounded-full bg-emerald-100 p-2">
-          <TrendingUp className="h-5 w-5 text-emerald-600" />
+        <div className="rounded-full bg-success/10 p-2">
+          <TrendingUp className="h-5 w-5 text-success-foreground" />
         </div>
       </div>
       <div className="mt-4">
-        <div className="text-3xl font-bold text-emerald-600">€ 3.840,00</div>
+        <div className="text-3xl font-bold text-success-foreground">€ 3.840,00</div>
         <div className="mt-2 flex items-center gap-2">
-          <Badge className="bg-emerald-100 text-emerald-700 border-0 hover:bg-emerald-100">+24%</Badge>
+          <Badge className="bg-success/10 text-success-foreground border-0 hover:bg-success/10">+24%</Badge>
           <span className="text-sm text-muted-foreground">extra omzet door frontlabel add-ons deze maand</span>
         </div>
       </div>
@@ -343,7 +343,7 @@ function HealthScoreCard({ shopId }: { shopId?: string | undefined }) {
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-sm font-semibold text-foreground">Shop Health Score</h2>
         {isOptimal && (
-          <Badge className="bg-emerald-100 text-emerald-700 border-0 hover:bg-emerald-100 gap-1">
+          <Badge className="bg-success/10 text-success-foreground border-0 hover:bg-success/10 gap-1">
             <CheckCircle2 className="h-3.5 w-3.5" /> Optimale Conversie
           </Badge>
         )}
@@ -361,13 +361,13 @@ function HealthScoreCard({ shopId }: { shopId?: string | undefined }) {
               strokeLinecap="round"
               strokeDasharray={circumference}
               strokeDashoffset={offset}
-              className={isOptimal ? "stroke-emerald-500" : "stroke-primary"}
+              className={isOptimal ? "stroke-success" : "stroke-primary"}
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             {isOptimal ? (
               <>
-                <CheckCircle2 className="h-6 w-6 text-emerald-600" />
+                <CheckCircle2 className="h-6 w-6 text-success-foreground" />
                 <span className="mt-1 text-xl font-bold tracking-tight text-foreground">100</span>
                 <span className="text-xs text-muted-foreground">/ 100</span>
               </>
@@ -391,7 +391,7 @@ function HealthScoreCard({ shopId }: { shopId?: string | undefined }) {
           </Link>
         </Button>
       ) : (
-        <p className="mt-5 text-center text-sm text-emerald-700 font-medium">
+        <p className="mt-5 text-center text-sm text-success-foreground font-medium">
           Alle kern-apps staan aan. Top!
         </p>
       )}
@@ -420,7 +420,7 @@ function ActivityFeedCard() {
           const Icon = a.icon;
           return (
             <li key={a.text} className="flex items-start gap-3">
-              <span className="mt-1.5 h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
+              <span className="mt-1.5 h-2 w-2 rounded-full bg-success shrink-0" />
               <Icon className="mt-0.5 h-4 w-4 text-muted-foreground shrink-0" />
               <div className="min-w-0 flex-1">
                 <p className="text-sm text-foreground leading-snug">{a.text}</p>

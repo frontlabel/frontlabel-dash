@@ -408,18 +408,44 @@ const TC_DEFAULTS = {
   displayMode: "popup" as "popup" | "drawer",
 };
 
-export function buildTileCalculatorScript(rawSettings: Record<string, unknown>): string {
+export function buildTileCalculatorScript(rawSettings: Record<string, unknown>, shopId = "", origin = ""): string {
   const s = { ...TC_DEFAULTS, ...rawSettings } as typeof TC_DEFAULTS;
   const payload = JSON.stringify(s);
   return `(function(){
   if (window.__shoplabelTC) return; window.__shoplabelTC = true;
   var s = ${payload};
+  var targetingUrl = ${JSON.stringify(origin + "/api/public/targeting")};
+  var shopId = ${JSON.stringify(shopId)};
   function ready(fn){if(document.readyState!=="loading")fn();else document.addEventListener("DOMContentLoaded",fn);}
   function findAnchor(){
     var hook=document.querySelector("[data-shoplabel-tilecalc]");
     if(hook)return {el:hook,after:false};
     var form=document.getElementById("product_configure_form");
     if(form)return {el:form,after:true};
+    return null;
+  }
+  function getProductId(){
+    var f=document.getElementById("product_configure_form");
+    if(f){
+      var inp=f.querySelector('input[name="product"]');
+      if(inp && /^[0-9]+$/.test(inp.value))return inp.value;
+      var sel=f.querySelector('select[name="variant"], select[name^="variant["]');
+      var n=sel && sel.getAttribute("name") ? sel.getAttribute("name").match(new RegExp("variant\\\\[([0-9]+)\\\\]")) : null;
+      if(n)return n[1];
+      var wish=f.querySelector('a[href*="/wishlistAdd/"]');
+      var wm=wish && wish.getAttribute("href") ? wish.getAttribute("href").match(new RegExp("/wishlistAdd/([0-9]+)/")) : null;
+      if(wm)return wm[1];
+    }
+    var el=document.querySelector("[data-product-id],[data-pid]");
+    var val=el && (el.getAttribute("data-product-id")||el.getAttribute("data-pid"));
+    if(val && /^[0-9]+$/.test(val))return val;
+    var json=document.querySelector('[data-json*="format=json"]');
+    if(json){
+      try{return fetch(json.getAttribute("data-json"),{credentials:"omit"}).then(function(r){return r.json();}).then(function(d){return d&&d.product&&d.product.id?String(d.product.id):null;}).catch(function(){return null;});}
+      catch(e){}
+    }
+    try{return fetch(location.origin+location.pathname+"?format=json",{credentials:"omit"}).then(function(r){return r.json();}).then(function(d){return d&&d.product&&d.product.id?String(d.product.id):null;}).catch(function(){return null;});}
+    catch(e){}
     return null;
   }
   function fmt(n){return (Math.round(n*100)/100).toFixed(2).replace(".",",");}
@@ -565,7 +591,13 @@ export function buildTileCalculatorScript(rawSettings: Record<string, unknown>):
   }
   ready(function(){
     var anchor=findAnchor();if(!anchor)return;
-    inject(anchor);
+    var t=s.targeting;
+    if(!t || (t.mode==='all' && !(t.excludedProductIds||[]).length)){inject(anchor);return;}
+    Promise.resolve(getProductId()).then(function(productId){
+      if(!productId || !shopId)return;
+      var url=targetingUrl+'?shop_id='+encodeURIComponent(shopId)+'&app_slug=tile-calculator&product_id='+encodeURIComponent(productId);
+      return fetch(url).then(function(r){if(!r.ok)throw new Error('targeting');return r.json();}).then(function(result){if(result.applies===true)inject(anchor);});
+    }).catch(function(){ /* Geen knop bij een onzekere productselectie. */ });
   });
 })();`;
 }

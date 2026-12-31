@@ -9,7 +9,7 @@ export function StickySaveBar({
   saving?: boolean;
 }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/90 px-6 py-3 backdrop-blur lg:left-72">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/90 px-6 py-3 backdrop-blur lg:left-72">
       <div className="mx-auto flex max-w-6xl justify-end">
         <Button onClick={onSave} disabled={saving} className="rounded-lg">
           <Save className="h-4 w-4" />

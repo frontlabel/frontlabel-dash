@@ -63,7 +63,7 @@ function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen bg-muted/40">
+    <div className="min-h-screen bg-background">
       <div className="flex min-h-screen flex-col justify-center py-12 sm:px-6 lg:px-8">
         <div className="sm:mx-auto sm:w-full sm:max-w-md">
           <div className="mx-auto flex size-10 items-center justify-center rounded-md bg-primary text-lg font-bold text-primary-foreground">
@@ -75,7 +75,7 @@ function AuthPage() {
         </div>
 
         <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-[480px]">
-          <div className="bg-card px-6 py-12 shadow-sm sm:rounded-lg sm:px-12">
+          <div className="bg-card px-6 py-12 shadow-none sm:rounded-2xl sm:px-12">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="email" className="block text-sm/6 font-medium text-foreground">
@@ -145,7 +145,7 @@ function AuthPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex w-full justify-center rounded-md bg-primary px-3 py-1.5 text-sm/6 font-semibold text-primary-foreground shadow-xs transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
+                  className="flex w-full justify-center rounded-full bg-primary px-4 py-3 text-sm/6 font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
                 >
                   {loading ? "Bezig…" : isSignup ? "Account maken" : "Inloggen"}
                 </button>
@@ -167,7 +167,7 @@ function AuthPage() {
                       "Lightspeed App Store SSO wordt geactiveerd zodra onze partner-credentials zijn goedgekeurd.",
                     )
                   }
-                  className="flex w-full items-center justify-center gap-3 rounded-md bg-background px-3 py-2 text-sm font-semibold text-foreground shadow-xs ring-1 ring-inset ring-border transition-colors hover:bg-muted"
+                  className="flex w-full items-center justify-center gap-3 rounded-full bg-secondary px-4 py-3 text-sm font-semibold text-foreground ring-1 ring-inset ring-border transition-colors hover:bg-muted"
                 >
                   <Plug className="size-5 text-primary" />
                   <span className="text-sm/6 font-semibold">Lightspeed App Store</span>

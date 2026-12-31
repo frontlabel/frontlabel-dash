@@ -11,7 +11,7 @@ export function SectionLabel({ children }: { children: ReactNode }) {
 
 export function SectionCard({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn("overflow-hidden rounded-lg bg-white shadow-sm", className)}>
+    <div className={cn("overflow-hidden rounded-xl bg-card text-card-foreground", className)}>
       {children}
     </div>
   );

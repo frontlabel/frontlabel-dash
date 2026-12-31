@@ -56,7 +56,7 @@ export const Route = createFileRoute("/api/public/shoplabel.js")({
           } else if (row.app_slug === "price-alert") {
             parts.push(`/* price-alert */\n${buildPriceAlertScript(settings, shopId, origin)}`);
           } else if (row.app_slug === "tile-calculator") {
-            parts.push(`/* tile-calculator */\n${buildTileCalculatorScript(settings)}`);
+            parts.push(`/* tile-calculator */\n${buildTileCalculatorScript(settings, shopId, origin)}`);
           }
         }
 

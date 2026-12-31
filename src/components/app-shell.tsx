@@ -10,9 +10,10 @@ import {
   User,
   ShieldCheck,
   ChevronsUpDown,
+  ChevronDown,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { APPS_CATALOG, APP_TABS, type AppDefinition } from "@/lib/apps-catalog";
+import { APPS_CATALOG, APP_TABS, appRank, type AppDefinition } from "@/lib/apps-catalog";
 
 import { APP_VERSION_LABEL } from "@/lib/app-version";
 import { cn } from "@/lib/utils";
@@ -61,6 +62,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [shops, setShops] = useState<Array<{ id: string; name: string }>>([]);
   const [installed, setInstalled] = useState<Record<string, boolean>>({});
 
+  const [soonOpen, setSoonOpen] = useState(false);
   const isAdmin = useIsAdmin();
   const [email, setEmail] = useState<string | null>(null);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
@@ -139,8 +141,34 @@ export function AppShell({ children }: { children: ReactNode }) {
   const iconClass = (active: boolean) =>
     cn(
       "size-4 shrink-0",
-      active ? "text-sidebar-active-foreground" : "text-sidebar-foreground/60 group-hover:text-sidebar-foreground",
+      active ? "text-sidebar-active-foreground" : "text-muted-foreground group-hover:text-sidebar-foreground",
     );
+
+  const renderApp = (app: AppDefinition) => {
+    if (!appShopId) return null;
+    const active = activeAppSlug === app.slug;
+    const isInstalled = installed[app.slug] !== undefined;
+    const isEnabled = installed[app.slug] === true;
+    const subdued = app.status === "coming-soon" || !isInstalled;
+    const tabs = APP_TABS[app.slug] ?? [];
+    return <li key={app.slug}>
+      <Link to="/shops/$shopId/apps/$appSlug" params={{ shopId: appShopId, appSlug: app.slug }} search={{}} onClick={() => setMobileOpen(false)}
+        className={cn(navLinkClass(active), subdued && !active && "text-muted-foreground text-sm font-medium hover:text-sidebar-foreground", subdued && "py-1.5")}>
+        {!subdued && <Package className={iconClass(active)} />}
+        <span className="truncate">{app.name}</span>
+        {isInstalled && app.status !== "coming-soon" && <span title={isEnabled ? "Actief" : "Geïnstalleerd, uit"} className={cn("ml-auto size-2 shrink-0 rounded-full", isEnabled ? "bg-success" : "bg-muted-foreground/50")} />}
+      </Link>
+      {active && tabs.length > 0 && <ul role="list" className="ml-4 mt-1 space-y-0.5 border-l border-sidebar-border pl-3">
+        {tabs.map(t => <li key={t.id}><Link to="/shops/$shopId/apps/$appSlug" params={{ shopId: appShopId, appSlug: app.slug }} search={{ tab: t.id }} onClick={() => setMobileOpen(false)}
+          className={cn("block rounded-lg px-2 py-1 text-sm transition-colors", (currentTab ?? tabs[0]?.id) === t.id ? "bg-sidebar-active text-sidebar-active-foreground font-semibold" : "text-muted-foreground hover:bg-sidebar-hover hover:text-sidebar-foreground")}>{t.label}</Link></li>)}
+      </ul>}
+    </li>;
+  };
+  const orderedApps = [...APPS_CATALOG].sort((a,b) => appRank(a, installed[a.slug]) - appRank(b, installed[b.slug]));
+  const installedApps = orderedApps.filter(a => appRank(a, installed[a.slug]) < 2);
+  const availableApps = orderedApps.filter(a => appRank(a, installed[a.slug]) === 2);
+  const upcomingApps = orderedApps.filter(a => a.status === "coming-soon");
+  const showSoon = soonOpen || upcomingApps.some(a => a.slug === activeAppSlug);
 
   const sidebarBody = (
     <div className="flex grow flex-col gap-y-5 overflow-y-auto border-r border-sidebar-border bg-sidebar px-6 pb-4">
@@ -148,7 +176,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <img
           src="https://frontlabel.nl/wp-content/uploads/2025/10/frontlabel-logo-white@3x.png"
           alt="Frontlabel"
-          className="h-7 w-auto object-contain"
+          className="h-7 w-auto object-contain brightness-0"
         />
       </div>
       <nav className="flex flex-1 flex-col">
@@ -177,73 +205,16 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           {appShopId && (
             <li>
-              <div className="text-xs/6 font-semibold text-sidebar-foreground/60">Apps</div>
-              <ul role="list" className="-mx-2 mt-1.5 space-y-1.5">
-                {[...APPS_CATALOG]
-                  .sort((a, b) => {
-                    const rank = (x: AppDefinition) =>
-                      installed[x.slug] !== undefined ? 0 : x.status === "coming-soon" ? 2 : 1;
-                    return rank(a) - rank(b);
-                  })
-                  .map((app) => {
-                    const isInstalled = installed[app.slug] !== undefined;
-                    const isEnabled = installed[app.slug] === true;
-                    const active = activeAppSlug === app.slug;
-                    const tabs = APP_TABS[app.slug] ?? [];
-                    return (
-                      <li key={app.slug}>
-                        <Link
-                          to="/shops/$shopId/apps/$appSlug"
-                          params={{ shopId: appShopId, appSlug: app.slug }}
-                          search={{}}
-                          onClick={() => setMobileOpen(false)}
-                          className={navLinkClass(active)}
-                        >
-                          <Package className={iconClass(active)} />
-                          <span className="truncate">{app.name}</span>
-                          {isInstalled ? (
-                            <span
-                              title={isEnabled ? "Actief" : "Geïnstalleerd, uit"}
-                              className={cn(
-                                "ml-auto size-2 shrink-0 rounded-full",
-                                isEnabled ? "bg-emerald-400" : "bg-sidebar-foreground/40",
-                              )}
-                            />
-                          ) : app.status === "coming-soon" ? (
-                            <span className="ml-auto text-[10px] font-medium text-sidebar-foreground/40">
-                              binnenkort
-                            </span>
-                          ) : null}
-                        </Link>
-                        {active && tabs.length > 0 && (
-                          <ul role="list" className="mt-1 space-y-0.5 border-l border-sidebar-border pl-3 ml-4">
-                            {tabs.map((t) => {
-                              const tabActive = (currentTab ?? tabs[0]!.id) === t.id;
-                              return (
-                                <li key={t.id}>
-                                  <Link
-                                    to="/shops/$shopId/apps/$appSlug"
-                                    params={{ shopId: appShopId, appSlug: app.slug }}
-                                    search={{ tab: t.id }}
-                                    onClick={() => setMobileOpen(false)}
-                                    className={cn(
-                                      "block rounded-md px-2 py-1 text-sm transition-colors",
-                                      tabActive
-                                        ? "text-sidebar-active-foreground font-semibold"
-                                        : "text-sidebar-foreground/70 hover:bg-sidebar-hover hover:text-sidebar-foreground",
-                                    )}
-                                  >
-                                    {t.label}
-                                  </Link>
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        )}
-                      </li>
-                    );
-                  })}
-              </ul>
+              <div className="text-xs/6 font-semibold text-muted-foreground">Apps</div>
+              <ul role="list" className="-mx-2 mt-1.5 space-y-1.5">{installedApps.map(renderApp)}</ul>
+              {availableApps.length > 0 && <>
+                <div className="mt-4 text-xs/6 font-medium text-muted-foreground">Beschikbaar</div>
+                <ul role="list" className="-mx-2 space-y-0.5">{availableApps.map(renderApp)}</ul>
+              </>}
+              <button type="button" aria-expanded={showSoon} aria-controls="upcoming-apps" onClick={() => setSoonOpen(!showSoon)} className="mt-4 flex w-full items-center justify-between rounded-lg py-2 text-xs font-medium text-muted-foreground hover:text-sidebar-foreground">
+                Binnenkort <ChevronDown className={cn("size-4 transition-transform", showSoon && "rotate-180")} />
+              </button>
+              {showSoon && <ul id="upcoming-apps" role="list" className="-mx-2 space-y-0.5">{upcomingApps.map(renderApp)}</ul>}
             </li>
           )}
 
@@ -251,7 +222,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           {shops.length > 0 && (
             <li>
-              <div className="text-xs/6 font-semibold text-sidebar-foreground/60">
+              <div className="text-xs/6 font-semibold text-muted-foreground">
                 Jouw shops
               </div>
               <ul role="list" className="-mx-2 mt-1.5 space-y-1.5">
@@ -270,7 +241,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                             "flex size-6 shrink-0 items-center justify-center rounded-lg border bg-sidebar text-[0.625rem] font-medium",
                             active
                               ? "border-sidebar-active text-sidebar-active-foreground"
-                              : "border-sidebar-border text-sidebar-foreground/60 group-hover:border-sidebar-active group-hover:text-sidebar-foreground",
+                              : "border-sidebar-border text-muted-foreground group-hover:border-sidebar-active group-hover:text-sidebar-foreground",
                           )}
                         >
                           {s.name.charAt(0).toUpperCase()}
@@ -286,7 +257,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           <li className="mt-auto -mx-6 border-t border-sidebar-border">
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex w-full items-center gap-x-3 px-6 py-3 text-base/6 font-semibold text-sidebar-foreground hover:bg-sidebar-hover focus:outline-none">
+              <DropdownMenuTrigger className="flex w-full items-center gap-x-3 px-6 py-3 text-base/6 font-semibold text-sidebar-foreground hover:bg-sidebar-hover focus-visible:outline-2 focus-visible:outline-ring">
                 {avatarUrl ? (
                   <img
                     src={avatarUrl}
@@ -295,14 +266,14 @@ export function AppShell({ children }: { children: ReactNode }) {
                   />
                 ) : (
                   <span
-                    className="flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white"
+                    className="flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-primary-foreground"
                     style={{ backgroundColor: avatarColor }}
                   >
                     {(email ?? "?").charAt(0).toUpperCase()}
                   </span>
                 )}
                 <span className="truncate">{email ?? "Account"}</span>
-                <ChevronsUpDown className="ml-auto size-4 shrink-0 text-sidebar-foreground/60" />
+                <ChevronsUpDown className="ml-auto size-4 shrink-0 text-muted-foreground" />
               </DropdownMenuTrigger>
               <DropdownMenuContent side="top" align="start" className="w-56">
                 <DropdownMenuItem asChild>
@@ -327,7 +298,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               </DropdownMenuContent>
             </DropdownMenu>
             <p
-              className="px-6 pb-3 text-[10px] leading-tight text-sidebar-foreground/40 tabular-nums"
+              className="px-6 pb-3 text-[10px] leading-tight text-muted-foreground tabular-nums"
               title="App-versie en buildtijd"
             >
               {APP_VERSION_LABEL}

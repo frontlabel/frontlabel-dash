@@ -28,6 +28,7 @@ import { Route as ApiAuthLightspeedRouteImport } from './routes/api/auth.lightsp
 import { Route as ApiPublicAgeVerificationDotjsRouteImport } from './routes/api/public/age-verification[.]js'
 import { Route as ApiPublicFavoritesRouteImport } from './routes/api/public/favorites'
 import { Route as ApiPublicShoplabelDotjsRouteImport } from './routes/api/public/shoplabel[.]js'
+import { Route as ApiPublicTargetingRouteImport } from './routes/api/public/targeting'
 import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
 import { Route as AuthenticatedShopsShopIdIndexRouteImport } from './routes/_authenticated/shops.$shopId.index'
 import { Route as AuthenticatedShopsShopIdAppsRouteImport } from './routes/_authenticated/shops.$shopId.apps'
@@ -143,6 +144,11 @@ const ApiPublicFavoritesRoute = ApiPublicFavoritesRouteImport.update({
 const ApiPublicShoplabelDotjsRoute = ApiPublicShoplabelDotjsRouteImport.update({
   id: '/api/public/shoplabel.js',
   path: '/api/public/shoplabel.js',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTargetingRoute = ApiPublicTargetingRouteImport.update({
+  id: '/api/public/targeting',
+  path: '/api/public/targeting',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LovableEmailSuppressionRoute = LovableEmailSuppressionRouteImport.update({
@@ -275,6 +281,7 @@ export interface FileRoutesByFullPath {
   '/api/public/age-verification.js': typeof ApiPublicAgeVerificationDotjsRoute
   '/api/public/favorites': typeof ApiPublicFavoritesRoute
   '/api/public/shoplabel.js': typeof ApiPublicShoplabelDotjsRoute
+  '/api/public/targeting': typeof ApiPublicTargetingRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/shops/$shopId/apps': typeof AuthenticatedShopsShopIdAppsRouteWithChildren
   '/api/public/auth/lightspeed': typeof ApiPublicAuthLightspeedRoute
@@ -313,6 +320,7 @@ export interface FileRoutesByTo {
   '/api/public/age-verification.js': typeof ApiPublicAgeVerificationDotjsRoute
   '/api/public/favorites': typeof ApiPublicFavoritesRoute
   '/api/public/shoplabel.js': typeof ApiPublicShoplabelDotjsRoute
+  '/api/public/targeting': typeof ApiPublicTargetingRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/shops/$shopId/apps': typeof AuthenticatedShopsShopIdAppsRouteWithChildren
   '/api/public/auth/lightspeed': typeof ApiPublicAuthLightspeedRoute
@@ -354,6 +362,7 @@ export interface FileRoutesById {
   '/api/public/age-verification.js': typeof ApiPublicAgeVerificationDotjsRoute
   '/api/public/favorites': typeof ApiPublicFavoritesRoute
   '/api/public/shoplabel.js': typeof ApiPublicShoplabelDotjsRoute
+  '/api/public/targeting': typeof ApiPublicTargetingRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/_authenticated/shops/$shopId/apps': typeof AuthenticatedShopsShopIdAppsRouteWithChildren
   '/api/public/auth/lightspeed': typeof ApiPublicAuthLightspeedRoute
@@ -395,6 +404,7 @@ export interface FileRouteTypes {
     | '/api/public/age-verification.js'
     | '/api/public/favorites'
     | '/api/public/shoplabel.js'
+    | '/api/public/targeting'
     | '/lovable/email/suppression'
     | '/shops/$shopId/apps'
     | '/api/public/auth/lightspeed'
@@ -433,6 +443,7 @@ export interface FileRouteTypes {
     | '/api/public/age-verification.js'
     | '/api/public/favorites'
     | '/api/public/shoplabel.js'
+    | '/api/public/targeting'
     | '/lovable/email/suppression'
     | '/shops/$shopId/apps'
     | '/api/public/auth/lightspeed'
@@ -473,6 +484,7 @@ export interface FileRouteTypes {
     | '/api/public/age-verification.js'
     | '/api/public/favorites'
     | '/api/public/shoplabel.js'
+    | '/api/public/targeting'
     | '/lovable/email/suppression'
     | '/_authenticated/shops/$shopId/apps'
     | '/api/public/auth/lightspeed'
@@ -505,6 +517,7 @@ export interface RootRouteChildren {
   ApiPublicAgeVerificationDotjsRoute: typeof ApiPublicAgeVerificationDotjsRoute
   ApiPublicFavoritesRoute: typeof ApiPublicFavoritesRoute
   ApiPublicShoplabelDotjsRoute: typeof ApiPublicShoplabelDotjsRoute
+  ApiPublicTargetingRoute: typeof ApiPublicTargetingRoute
   LovableEmailSuppressionRoute: typeof LovableEmailSuppressionRoute
   ApiPublicAuthLightspeedRoute: typeof ApiPublicAuthLightspeedRoute
   ApiPublicBackInStockSignupRoute: typeof ApiPublicBackInStockSignupRoute
@@ -650,6 +663,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/shoplabel.js'
       fullPath: '/api/public/shoplabel.js'
       preLoaderRoute: typeof ApiPublicShoplabelDotjsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/targeting': {
+      id: '/api/public/targeting'
+      path: '/api/public/targeting'
+      fullPath: '/api/public/targeting'
+      preLoaderRoute: typeof ApiPublicTargetingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lovable/email/suppression': {
@@ -885,6 +905,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAgeVerificationDotjsRoute: ApiPublicAgeVerificationDotjsRoute,
   ApiPublicFavoritesRoute: ApiPublicFavoritesRoute,
   ApiPublicShoplabelDotjsRoute: ApiPublicShoplabelDotjsRoute,
+  ApiPublicTargetingRoute: ApiPublicTargetingRoute,
   LovableEmailSuppressionRoute: LovableEmailSuppressionRoute,
   ApiPublicAuthLightspeedRoute: ApiPublicAuthLightspeedRoute,
   ApiPublicBackInStockSignupRoute: ApiPublicBackInStockSignupRoute,

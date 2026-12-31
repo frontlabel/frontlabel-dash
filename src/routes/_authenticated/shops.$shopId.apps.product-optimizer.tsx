@@ -57,6 +57,7 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/shops/$shopId/apps/product-optimizer")({
+  head: () => ({ meta: [{ title: "Shoplabel — Appbeheer" }, { name: "description", content: "Beheer je apps en gekoppelde webshops met Shoplabel." }, { property: "og:title", content: "Shoplabel — Appbeheer" }, { property: "og:description", content: "Beheer je apps en gekoppelde webshops met Shoplabel." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   validateSearch: (s: Record<string, unknown>): { tab?: string } =>
     typeof s["tab"] === "string" ? { tab: s["tab"] as string } : {},
   component: ProductOptimizerPage,
@@ -127,7 +128,7 @@ function normalizeKey(value: string): string {
 const money = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
 
 function scoreTone(score: number) {
-  if (score >= 80) return { text: "text-green-700", bg: "bg-green-500", label: "Compleet" };
+  if (score >= 80) return { text: "text-success-foreground", bg: "bg-success", label: "Compleet" };
   if (score >= 50) return { text: "text-amber-700", bg: "bg-amber-500", label: "Kan beter" };
   return { text: "text-red-700", bg: "bg-red-500", label: "Onvolledig" };
 }
@@ -547,7 +548,7 @@ function ProductOptimizerPage() {
   return (
     <div className="max-w-6xl mx-auto pb-20">
       <div className="px-6 pt-8">
-        <h1 className="text-2xl font-bold tracking-tight">Product optimizer</h1>
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">Product optimizer</h1>
         <p className="text-sm text-muted-foreground mt-1">
           Zie in één oogopslag hoe compleet je producten gevuld zijn en laat AI betere teksten, SEO,
           specificaties en afbeeldingen voorstellen.
@@ -649,7 +650,7 @@ function ProductOptimizerPage() {
         {tab === "settings" && <SettingsTab settings={settings} update={update} />}
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/90 px-6 py-3 backdrop-blur lg:left-72">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/90 px-6 py-3 backdrop-blur lg:left-72">
         <div className="mx-auto flex max-w-6xl justify-end gap-2">
           <Button
             onClick={() => setConfirmSync(true)}
@@ -696,7 +697,7 @@ function ScoreBar({ score }: { score: number }) {
   const tone = scoreTone(score);
   return (
     <div className="flex items-center gap-2">
-      <div className="h-1.5 w-20 rounded-full bg-gray-200 overflow-hidden">
+      <div className="h-1.5 w-20 rounded-full bg-muted overflow-hidden">
         <div className={cn("h-full rounded-full", tone.bg)} style={{ width: `${score}%` }} />
       </div>
       <span className={cn("text-sm font-semibold tabular-nums", tone.text)}>{score}</span>
@@ -805,14 +806,14 @@ function ProductsTab({
             </thead>
             <tbody className="divide-y divide-border">
               {filtered.map((p) => (
-                <tr key={p.id} className="hover:bg-gray-50">
+                <tr key={p.id} className="hover:bg-muted/50">
                   <td className="px-5 py-3">
                     <div className="flex items-center gap-3 min-w-0">
                       {p.image ? (
                         <img
                           src={p.image}
                           alt={p.title}
-                          className="h-10 w-10 rounded border border-border object-contain bg-white shrink-0"
+                          className="h-10 w-10 rounded border border-border object-contain bg-card shrink-0"
                           loading="lazy"
                         />
                       ) : (
@@ -894,7 +895,7 @@ function CopyBlock({
             value={value}
             rows={rows ?? (html ? 10 : 2)}
             onChange={(e) => onChange(e.target.value)}
-            className="bg-white text-sm"
+            className="bg-card text-sm"
           />
           {html && value.trim() !== "" && (
             <div
@@ -905,11 +906,11 @@ function CopyBlock({
         </>
       ) : html ? (
         <div
-          className="prose prose-sm max-w-none rounded-md border border-border bg-white p-3 text-sm"
+          className="prose prose-sm max-w-none rounded-md border border-border bg-card p-3 text-sm"
           dangerouslySetInnerHTML={{ __html: value }}
         />
       ) : (
-        <p className="rounded-md border border-border bg-white p-3 text-sm whitespace-pre-wrap">{value}</p>
+        <p className="rounded-md border border-border bg-card p-3 text-sm whitespace-pre-wrap">{value}</p>
       )}
     </div>
   );
@@ -953,7 +954,7 @@ function DetailTab({
           <img
             src={product.image}
             alt={product.title}
-            className="h-16 w-16 rounded border border-border object-contain bg-white"
+            className="h-16 w-16 rounded border border-border object-contain bg-card"
             loading="lazy"
           />
         )}
@@ -1055,7 +1056,7 @@ function DetailTab({
                         Kopieer
                       </Button>
                     </div>
-                    <div className="rounded-md border border-border bg-white divide-y divide-border text-sm">
+                    <div className="rounded-md border border-border bg-card divide-y divide-border text-sm">
                       {suggestions.specs.map((s, i) => (
                         <div key={`${s.label}-${i}`} className="flex items-center gap-3 px-3 py-2">
                           <span className="w-40 shrink-0 text-muted-foreground">{s.label}</span>
@@ -1085,7 +1086,7 @@ function DetailTab({
                             <img
                               src={images[i]!.src}
                               alt=""
-                              className="h-10 w-10 rounded border border-border object-contain bg-white shrink-0"
+                              className="h-10 w-10 rounded border border-border object-contain bg-card shrink-0"
                               loading="lazy"
                             />
                           ) : (
@@ -1246,25 +1247,25 @@ function ImagesTab({
                       <img
                         src={img.src}
                         alt={img.title || product.title}
-                        className="aspect-square w-full rounded-md border border-border object-contain bg-white pointer-events-none"
+                        className="aspect-square w-full rounded-md border border-border object-contain bg-card pointer-events-none"
                         loading="lazy"
                       />
-                      <div className="absolute left-1.5 top-1.5 rounded bg-white/90 p-1 text-muted-foreground shadow-sm">
+                      <div className="absolute left-1.5 top-1.5 rounded bg-card/90 p-1 text-muted-foreground shadow-none">
                         <GripVertical className="h-3.5 w-3.5" />
                       </div>
-                      <div className="absolute right-1.5 top-1.5 rounded bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground shadow-sm">
+                      <div className="absolute right-1.5 top-1.5 rounded bg-card/90 px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground shadow-none">
                         {i + 1}
                       </div>
                       {img.stagedPath && (
                         <>
-                          <div className="absolute left-1.5 bottom-1.5 rounded bg-indigo-600 px-1.5 py-0.5 text-[10px] font-semibold text-white shadow-sm">
+                          <div className="absolute left-1.5 bottom-1.5 rounded bg-primary px-1.5 py-0.5 text-[10px] font-semibold text-primary-foreground shadow-none">
                             Nieuw
                           </div>
                           <button
                             type="button"
                             title="Terugzetten naar gegenereerde afbeeldingen"
                             onClick={() => onUnstage(img.stagedPath!)}
-                            className="absolute -right-1.5 -top-1.5 rounded-full bg-white p-1 text-gray-500 shadow-md hover:text-red-600"
+                            className="absolute -right-1.5 -top-1.5 rounded-full bg-card p-1 text-muted-foreground shadow-md hover:text-red-600"
                           >
                             <X className="h-3 w-3" />
                           </button>
@@ -1292,7 +1293,7 @@ function ImagesTab({
                 onClick={() => setStyle(s.id)}
                 className={cn(
                   "rounded-lg border p-4 text-left transition-colors",
-                  style === s.id ? "border-primary bg-primary/5" : "border-border hover:bg-gray-50",
+                  style === s.id ? "border-primary bg-primary/5" : "border-border hover:bg-muted/50",
                 )}
               >
                 <div className="text-sm font-medium">{s.label}</div>
@@ -1351,10 +1352,10 @@ function ImagesTab({
                         <img
                           src={img.url}
                           alt={`Gegenereerde afbeelding ${i + 1} van ${product.title}`}
-                          className="aspect-square w-full rounded-md border border-border object-cover bg-white pointer-events-none"
+                          className="aspect-square w-full rounded-md border border-border object-cover bg-card pointer-events-none"
                           loading="lazy"
                         />
-                        <div className="absolute right-1.5 top-1.5 rounded bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground shadow-sm">
+                        <div className="absolute right-1.5 top-1.5 rounded bg-card/90 px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground shadow-none">
                           {i + 1}
                         </div>
                       </div>
@@ -1428,7 +1429,7 @@ function SettingsTab({
                   onClick={() => update("tone", t)}
                   className={cn(
                     "rounded-md border px-3 py-2 text-sm capitalize transition-colors",
-                    settings.tone === t ? "border-primary bg-primary/5" : "border-border hover:bg-gray-50",
+                    settings.tone === t ? "border-primary bg-primary/5" : "border-border hover:bg-muted/50",
                   )}
                 >
                   {t}
@@ -1471,7 +1472,7 @@ function SettingsTab({
                     "rounded-md border px-3 py-2 text-sm capitalize transition-colors",
                     settings.descriptionLength === l
                       ? "border-primary bg-primary/5"
-                      : "border-border hover:bg-gray-50",
+                      : "border-border hover:bg-muted/50",
                   )}
                 >
                   {l}
@@ -1600,7 +1601,7 @@ function SpecsTab({
           {!loading && filtered.length === 0 ? (
             <p className="text-sm text-muted-foreground">Nog geen specificaties gevonden.</p>
           ) : (
-            <ul className="divide-y divide-border rounded-md border border-border bg-white text-sm">
+            <ul className="divide-y divide-border rounded-md border border-border bg-card text-sm">
               {filtered.map((a) => (
                 <li key={a.id} className="flex items-center gap-3 px-3 py-2">
                   {editing === a.id ? (
@@ -1682,7 +1683,7 @@ function SpecsTab({
             {productSpecs.length === 0 ? (
               <p className="mt-1 text-sm text-muted-foreground">Nog geen specificaties gevuld.</p>
             ) : (
-              <div className="mt-1.5 divide-y divide-border rounded-md border border-border bg-white text-sm">
+              <div className="mt-1.5 divide-y divide-border rounded-md border border-border bg-card text-sm">
                 {productSpecs.map((sp) => (
                   <div key={sp.label} className="flex gap-3 px-3 py-2">
                     <span className="w-36 shrink-0 text-muted-foreground">{sp.label}</span>
@@ -1700,7 +1701,7 @@ function SpecsTab({
             {suggested.length === 0 ? (
               <p className="mt-1 text-sm text-muted-foreground">Nog geen voorstel gemaakt.</p>
             ) : (
-              <div className="mt-1.5 divide-y divide-border rounded-md border border-border bg-white text-sm">
+              <div className="mt-1.5 divide-y divide-border rounded-md border border-border bg-card text-sm">
                 {suggested.map((sp) => {
                   const isNew = !known.has(normalizeKey(sp.label));
                   return (

@@ -56,7 +56,7 @@ function AccountPage() {
         subtitle="Beheer je profiel, notificatievoorkeuren en abonnement."
       />
       <div className="px-6 pb-12">
-        <nav className="flex gap-8 border-b border-gray-200 mb-6">
+        <nav className="flex gap-8 border-b border-border mb-6">
           {TABS.map((t) => {
             const active = tab === t.id;
             const Icon = t.icon;
@@ -68,8 +68,8 @@ function AccountPage() {
                 className={cn(
                   "-mb-px border-b-2 pb-3 text-sm font-medium transition-colors inline-flex items-center gap-2",
                   active
-                    ? "border-indigo-600 text-indigo-600"
-                    : "border-transparent text-muted-foreground hover:text-foreground hover:border-gray-300",
+                    ? "border-primary text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground hover:border-input",
                 )}
               >
                 <Icon className="size-4" />
@@ -315,7 +315,7 @@ function StatusBadge({ status, trialEnds }: { status: string; trialEnds: string 
     );
   }
   if (status === "active") {
-    return <Badge variant="secondary" className="bg-emerald-100 text-emerald-700 border-0 gap-1"><CheckCircle2 className="h-3 w-3" /> Actief</Badge>;
+    return <Badge variant="secondary" className="bg-success/10 text-success-foreground border-0 gap-1"><CheckCircle2 className="h-3 w-3" /> Actief</Badge>;
   }
   return <Badge variant="secondary">{status}</Badge>;
 }
@@ -410,10 +410,10 @@ function BillingSection() {
           <p className="text-sm text-muted-foreground">Huidig plan</p>
           <div className="flex items-center gap-3">
             <h2 className="text-lg font-semibold text-foreground">Testversie / Gratis proefperiode</h2>
-            <Badge className="bg-emerald-100 text-emerald-700 border-0 gap-1">
+            <Badge className="bg-success/10 text-success-foreground border-0 gap-1">
               <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-success" />
               </span>
               Actief
             </Badge>
@@ -461,7 +461,7 @@ function BillingSection() {
       </SectionCard>
 
       <div className="flex justify-center">
-        <div className="inline-flex items-center gap-2 p-1 rounded-lg bg-card border border-border shadow-sm">
+        <div className="inline-flex items-center gap-2 p-1 rounded-lg bg-card border border-border shadow-none">
           <button
             type="button"
             onClick={() => setInterval("monthly")}
@@ -521,7 +521,7 @@ function PricingCard({
     >
       {plan.highlighted && (
         <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-          <Badge className="bg-primary text-primary-foreground border-0 shadow-sm uppercase tracking-wide text-[0.65rem]">
+          <Badge className="bg-primary text-primary-foreground border-0 shadow-none uppercase tracking-wide text-[0.65rem]">
             Meest gekozen
           </Badge>
         </div>

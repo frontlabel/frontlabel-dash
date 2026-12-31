@@ -1,12 +1,17 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/components/page-header";
 import { SectionCard, SectionLabel } from "@/components/section-card";
-import { getApp } from "@/lib/apps-catalog";
+import { getApp, APP_ALIASES } from "@/lib/apps-catalog";
 import { Store, ChevronRight } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/apps/$appSlug")({
+  beforeLoad: ({ params }) => {
+    const target = APP_ALIASES[params.appSlug];
+    if (target) throw redirect({ to: "/apps/$appSlug", params: { appSlug: target }, statusCode: 301 });
+  },
+  head: () => ({ meta: [{ title: "App kiezen — Shoplabel" }, { name: "description", content: "Kies je webshop voor deze Shoplabel-app." }, { property: "og:title", content: "App kiezen — Shoplabel" }, { property: "og:description", content: "Kies je webshop voor deze Shoplabel-app." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: AppShopPickerPage,
 });
 

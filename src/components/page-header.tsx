@@ -26,7 +26,7 @@ export function PageHeader({ title, subtitle, actions, breadcrumb }: PageHeaderP
 
   return (
     <div className="px-6 pt-6 mb-6">
-      <h1 className="text-2xl font-bold tracking-tight text-foreground">{title}</h1>
+      <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">{title}</h1>
       {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
     </div>
   );

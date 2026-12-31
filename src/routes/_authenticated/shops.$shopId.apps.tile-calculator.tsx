@@ -1,5 +1,7 @@
 import { createFileRoute, Link , useNavigate} from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
+import { TargetingPicker } from "@/components/targeting-picker";
+import { normalizeTargeting, DEFAULT_TARGETING, type Targeting } from "@/lib/targeting";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -21,6 +23,7 @@ export const Route = createFileRoute(
 )({
   validateSearch: (s: Record<string, unknown>): { tab?: string } =>
     typeof s["tab"] === "string" ? { tab: s["tab"] as string } : {},
+  head: () => ({ meta: [{ title: "Vloer & wand calculator — Shoplabel" }, { name: "description", content: "Stel je calculator en productselectie voor je webshop in." }, { property: "og:title", content: "Vloer & wand calculator — Shoplabel" }, { property: "og:description", content: "Stel je calculator en productselectie voor je webshop in." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: FloorCalculatorPage,
 });
 
@@ -29,6 +32,7 @@ const APP_SLUG = "tile-calculator";
 type CalcMode = "package" | "roll" | "paint";
 
 interface FloorCalculatorSettings {
+  targeting: Targeting;
   buttonText: string;
   buttonColor: string;
   calcMode: CalcMode;
@@ -52,6 +56,7 @@ interface FloorCalculatorSettings {
 }
 
 const DEFAULTS: FloorCalculatorSettings = {
+  targeting: DEFAULT_TARGETING,
   buttonText: "Bereken hoeveel je nodig hebt",
   buttonColor: "#111827",
   calcMode: "package",
@@ -108,8 +113,8 @@ function FloorCalculatorPage() {
   });
   const tabSearch = Route.useSearch();
   const tabNav = useNavigate();
-  const tab = (tabSearch.tab ?? "overview") as "overview" | "widget" | "preview";
-  const setTab = (t: "overview" | "widget" | "preview") =>
+  const tab = (tabSearch.tab ?? "overview") as "overview" | "widget" | "preview" | "targeting";
+  const setTab = (t: "overview" | "widget" | "preview" | "targeting") =>
     tabNav({ to: ".", search: { tab: t }, replace: true });
 
   function update<K extends keyof FloorCalculatorSettings>(k: K, v: FloorCalculatorSettings[K]) {
@@ -137,6 +142,7 @@ function FloorCalculatorPage() {
         toast.success("Opgeslagen");
       }
     }
+    window.dispatchEvent(new Event("shoplabel:apps-changed"));
     setSaving(false);
   }
 
@@ -175,7 +181,7 @@ function FloorCalculatorPage() {
         if (!data) return;
         setRowId(data.id);
         setActive(data.enabled);
-        setSettings({ ...DEFAULTS, ...((data.settings as Partial<FloorCalculatorSettings>) ?? {}) });
+        setSettings({ ...DEFAULTS, ...((data.settings as Partial<FloorCalculatorSettings>) ?? {}), targeting: normalizeTargeting((data.settings as Partial<FloorCalculatorSettings> | null)?.targeting) });
       });
   }, [shopId]);
 
@@ -183,12 +189,13 @@ function FloorCalculatorPage() {
     { id: "overview" as const, label: "Overzicht" },
     { id: "widget" as const, label: "Instellingen" },
     { id: "preview" as const, label: "Live voorbeeld" },
+    { id: "targeting" as const, label: "Toepassen op" },
   ];
 
   return (
     <div className="max-w-6xl mx-auto pb-16">
       <div className="px-6 pt-8">
-        <h1 className="text-2xl font-bold tracking-tight">Vloer &amp; wand calculator</h1>
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">Vloer &amp; wand calculator</h1>
         <p className="text-sm text-muted-foreground mt-1">
           Help bezoekers bepalen hoeveel ze nodig hebben — voor tegels, laminaat, tapijt, behang, verf of elk ander product.
         </p>
@@ -219,6 +226,7 @@ function FloorCalculatorPage() {
         {tab === "overview" && <OverviewTab settings={settings} />}
         {tab === "widget" && <WidgetTab settings={settings} update={update} />}
         {tab === "preview" && <PreviewTab settings={settings} />}
+        {tab === "targeting" && <TargetingPicker shopId={shopId} value={settings.targeting} onChange={value => update("targeting", value)} />}
       </div>
       <StickySaveBar onSave={save} saving={saving} />
       {disableDialog}

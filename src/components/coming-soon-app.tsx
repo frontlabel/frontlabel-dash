@@ -43,7 +43,7 @@ export function ComingSoonApp({
   return (
     <div className="mx-auto max-w-6xl px-6 py-8">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold text-foreground">{name}</h1>
+        <h1 className="text-4xl font-semibold text-foreground">{name}</h1>
         <span className="inline-flex items-center gap-1.5 rounded bg-muted px-2 py-1 text-xs font-medium text-muted-foreground">
           <Clock className="size-3.5" />
           Binnenkort
@@ -66,7 +66,7 @@ export function ComingSoonApp({
               className={cn(
                 "border-b-2 py-3 text-sm font-medium whitespace-nowrap",
                 current?.id === t.id
-                  ? "border-indigo-600 text-indigo-600"
+                  ? "border-primary text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground",
               )}
             >

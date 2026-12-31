@@ -1,6 +1,5 @@
 import ageCheckAsset from "@/assets/squares-agecheck.jpg.asset.json";
 import backInStockAsset from "@/assets/squares-backinstock.jpg.asset.json";
-import filterByStockAsset from "@/assets/squares-filterbystock.jpg.asset.json";
 import instagramFeedAsset from "@/assets/squares-instagramfeed.jpg.asset.json";
 import priceAlertAsset from "@/assets/squares-pricealert.jpg.asset.json";
 import priceDropAsset from "@/assets/squares-pricedrop.jpg.asset.json";
@@ -42,7 +41,7 @@ export const APPS_CATALOG: AppDefinition[] = [
   },
   {
     slug: "conversion-boost",
-    name: "Conversie-bundel",
+    name: "Conversie-boost",
     tagline: "Swatches, sticky bestelknop, verzendbalk, cart-upsell en levertijd in één licht script",
     description: "Binnenkort beschikbaar.",
     category: "Conversie",
@@ -60,7 +59,7 @@ export const APPS_CATALOG: AppDefinition[] = [
   },
   {
     slug: "specs-compare",
-    name: "Specs en vergelijken",
+    name: "Specs, FAQ en vergelijken",
     tagline: "Specificatietabel, FAQ per product en vergelijken",
     description: "Binnenkort beschikbaar.",
     category: "Content",
@@ -75,15 +74,7 @@ export const APPS_CATALOG: AppDefinition[] = [
     category: "Merchandising",
     status: "coming-soon",
   },
-  {
-    slug: "filter-by-stock",
-    name: "Filter by stock",
-    tagline: "Laat bezoekers filteren op voorraadstatus",
-    description: "Binnenkort beschikbaar.",
-    category: "Merchandising",
-    status: "coming-soon",
-    image: filterByStockAsset.url,
-  },
+
   {
     slug: "instagram-feed",
     name: "Instagram feed",
@@ -131,18 +122,11 @@ export const APPS_CATALOG: AppDefinition[] = [
     category: "Conversie",
     status: "coming-soon",
   },
-  {
-    slug: "smart-faq",
-    name: "Slimme FAQ",
-    tagline: "Veelgestelde vragen voor je producten en shop",
-    description: "Binnenkort beschikbaar.",
-    category: "Content",
-    status: "coming-soon",
-  },
+
   {
     slug: "cross-sell",
-    name: "Slimme cross-sell",
-    tagline: "Koppel gerelateerde producten in bulk aan productpagina's",
+    name: "Cross-sell & combideals",
+    tagline: "Koppel gerelateerde producten in bulk en bied combideals aan",
     description: "Binnenkort beschikbaar.",
     category: "Merchandising",
     status: "coming-soon",
@@ -155,14 +139,7 @@ export const APPS_CATALOG: AppDefinition[] = [
     category: "Marketing",
     status: "coming-soon",
   },
-  {
-    slug: "product-bundles",
-    name: "Productbundels",
-    tagline: "Bied producten samen aan als combinatie",
-    description: "Binnenkort beschikbaar.",
-    category: "Conversie",
-    status: "coming-soon",
-  },
+
   {
     slug: "tile-calculator",
     name: "Vloer & wand calculator",
@@ -283,6 +260,7 @@ export const APP_TABS: Record<string, { id: string; label: string }[]> = {
     { id: "upsell", label: "Cart-upsell" },
     { id: "delivery", label: "Levertijd" },
     { id: "settings", label: "Instellingen" },
+    { id: "targeting", label: "Toepassen op" },
   ],
   "service-addons": [
     { id: "overview", label: "Overzicht" },
@@ -290,11 +268,13 @@ export const APP_TABS: Record<string, { id: string; label: string }[]> = {
     { id: "product", label: "Productpagina" },
     { id: "cart", label: "Winkelwagen" },
     { id: "settings", label: "Instellingen" },
+    { id: "targeting", label: "Toepassen op" },
   ],
   "specs-compare": [
     { id: "overview", label: "Overzicht" },
     { id: "specs", label: "Specificaties" },
     { id: "faq", label: "FAQ per product" },
+    { id: "shop", label: "Shopvragen" },
     { id: "compare", label: "Vergelijken" },
     { id: "structured", label: "Structured data" },
     { id: "settings", label: "Instellingen" },
@@ -303,22 +283,18 @@ export const APP_TABS: Record<string, { id: string; label: string }[]> = {
     { id: "overview", label: "Overzicht" },
     { id: "search", label: "Zoeken" },
     { id: "filters", label: "Filters" },
+    { id: "stock", label: "Voorraadfilter" },
     { id: "display", label: "Weergave" },
     { id: "settings", label: "Instellingen" },
   ],
-  "smart-faq": [
-    { id: "overview", label: "Overzicht" },
-    { id: "products", label: "Productvragen" },
-    { id: "shop", label: "Shopvragen" },
-    { id: "display", label: "Weergave" },
-    { id: "settings", label: "Instellingen" },
-  ],
+
   "cross-sell": [
     { id: "overview", label: "Overzicht" },
-    { id: "link", label: "Producten koppelen" },
-    { id: "rules", label: "Regels" },
+    { id: "link", label: "Gerelateerde producten" },
+    { id: "bundles", label: "Combideals" },
     { id: "display", label: "Weergave" },
     { id: "settings", label: "Instellingen" },
+    { id: "targeting", label: "Toepassen op" },
   ],
   "ads-manager": [
     { id: "overview", label: "Overzicht" },
@@ -327,15 +303,23 @@ export const APP_TABS: Record<string, { id: string; label: string }[]> = {
     { id: "connections", label: "Koppelingen" },
     { id: "settings", label: "Instellingen" },
   ],
-  "product-bundles": [
-    { id: "overview", label: "Overzicht" },
-    { id: "bundles", label: "Bundels" },
-    { id: "display", label: "Weergave" },
-    { id: "settings", label: "Instellingen" },
-  ],
+
   "tile-calculator": [
     { id: "overview", label: "Overzicht" },
     { id: "widget", label: "Instellingen" },
     { id: "preview", label: "Live voorbeeld" },
+    { id: "targeting", label: "Toepassen op" },
   ],
 };
+
+export const APP_ALIASES: Record<string, string> = {
+  "smart-faq": "specs-compare",
+  "product-bundles": "cross-sell",
+  "filter-by-stock": "search-filter",
+};
+
+/** Actief, geïnstalleerd-uit, beschikbaar, binnenkort. */
+export function appRank(app: AppDefinition, enabled: boolean | undefined): number {
+  if (app.status === "coming-soon") return 3;
+  return enabled === true ? 0 : enabled === false ? 1 : 2;
+}

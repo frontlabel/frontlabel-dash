@@ -1,4 +1,4 @@
-import { createFileRoute, Link , useNavigate} from "@tanstack/react-router";
+import { createFileRoute, Link, redirect, useNavigate} from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -18,6 +18,7 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import {
+  APP_ALIASES,
   DEFAULT_AGE_VERIFICATION,
   FONT_OPTIONS,
   getApp,
@@ -33,6 +34,11 @@ import { useShellHeader } from "@/components/shell-header-context";
 export const Route = createFileRoute("/_authenticated/shops/$shopId/apps/$appSlug")({
   validateSearch: (s: Record<string, unknown>): { tab?: string } =>
     typeof s["tab"] === "string" ? { tab: s["tab"] as string } : {},
+  beforeLoad: ({ params, search }) => {
+    const target = APP_ALIASES[params.appSlug];
+    if (target) throw redirect({ to: "/shops/$shopId/apps/$appSlug", params: { shopId: params.shopId, appSlug: target }, search, statusCode: 301 });
+  },
+  head: () => ({ meta: [{ title: "App instellingen — Shoplabel" }, { name: "description", content: "Beheer je Shoplabel-app per webshop." }, { property: "og:title", content: "App instellingen — Shoplabel" }, { property: "og:description", content: "Beheer je Shoplabel-app per webshop." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: AppRoutePage,
 });
 
@@ -58,7 +64,7 @@ const TABS = [
 type TabId = (typeof TABS)[number]["id"];
 
 const inputCls =
-  "rounded-lg border-gray-300 bg-white shadow-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:border-indigo-500";
+  "rounded-lg border-input bg-card shadow-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-primary";
 
 function FormRow({
   title,
@@ -218,10 +224,10 @@ function AppSettingsPage() {
       )}
 
       <div className="px-8 pt-10">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">{app.name}</h1>
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">{app.name}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{app.tagline}</p>
 
-        <nav className="mt-6 flex gap-8 border-b border-gray-200">
+        <nav className="mt-6 flex gap-8 border-b border-border">
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -230,8 +236,8 @@ function AppSettingsPage() {
               className={cn(
                 "-mb-px border-b-2 pb-3 text-sm font-medium transition-colors",
                 tab === t.id
-                  ? "border-indigo-600 text-indigo-600"
-                  : "border-transparent text-muted-foreground hover:text-foreground hover:border-gray-300",
+                  ? "border-primary text-foreground"
+                  : "border-transparent text-muted-foreground hover:text-foreground hover:border-input",
               )}
             >
               {t.label}
@@ -311,7 +317,7 @@ function AppSettingsPage() {
                 <div className="flex flex-wrap gap-2">
                   {presets.map((p) => (
                     <button key={p.id} type="button" onClick={() => applyPreset(p.id)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100 transition-colors">
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-primary/20 bg-accent/50 px-3 py-1.5 text-xs font-medium text-foreground hover:bg-accent transition-colors">
                       <Zap className="h-3.5 w-3.5" />
                       Neem kleuren over uit "{p.name}"
                     </button>
@@ -379,7 +385,7 @@ function AppSettingsPage() {
         </div>
 
         <div className="lg:col-span-2 lg:sticky lg:top-8 self-start">
-          <div className="rounded-2xl bg-gray-900/5 p-6">
+          <div className="rounded-2xl bg-muted/50 p-6">
             <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Live preview
             </p>
@@ -393,7 +399,7 @@ function AppSettingsPage() {
         </div>
       </div>
 
-      <div className="sticky bottom-0 z-10 mt-8 border-t border-gray-200 bg-white/90 backdrop-blur px-8 py-3">
+      <div className="sticky bottom-0 z-10 mt-8 border-t border-border bg-card/90 backdrop-blur px-8 py-3">
         <div className="flex justify-end">
           <Button onClick={save} disabled={saving} className="rounded-lg">
             <Save className="h-4 w-4" />
@@ -413,7 +419,7 @@ function ColorField({ label, value, onChange }: { label: string; value: string; 
       <div className="flex gap-2 items-center">
         <input type="color" value={value.startsWith("#") ? value : "#5187e0"}
           onChange={(e) => onChange(e.target.value)}
-          className="h-9 w-12 rounded-lg border border-gray-300 cursor-pointer bg-white" />
+          className="h-9 w-12 rounded-lg border border-input cursor-pointer bg-card" />
         <Input value={value} onChange={(e) => onChange(e.target.value)} className={cn(inputCls, "font-mono text-sm")} />
       </div>
     </div>
