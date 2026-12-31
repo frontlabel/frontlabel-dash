@@ -1,4 +1,15 @@
-# Rustiger menu, apps bundelen en "Toepassen op"
+# Nieuwe stijl, rustiger menu, apps bundelen en "Toepassen op"
+
+## 0. Stijl overnemen van shoplabel.heroui.app
+
+De hele app na inloggen en het inlogscherm krijgen de stijl van het voorbeeld:
+
+- Kleuren: accent blauw #006FEE (in plaats van het huidige indigo), pagina #F5F5F5, vlakken wit, randen #DEDEDE, scheidingslijnen #E4E4E4, tekst #181818, gedempte tekst #727272. Status: groen #0EC965, oranje #F5A523, rood #FF383A.
+- Het blauw alleen voor focus, links en de ene belangrijkste knop per scherm; overige knoppen worden zacht grijs of zacht blauw (#D5E2F7), zoals "Cancel" en "Continue" in het voorbeeld.
+- Lettertype blijft Inter; koppen halfvet, lopende tekst normaal, met de maten uit het voorbeeld (paginatitel 36px, sectie 30px, kaarttitel 24px, bediening 14px).
+- Vormen: rondere knoppen, velden en kaarten; kaarten vlak in plaats van met schaduw.
+- Menu: SIDEBAR_KEUZE
+- De widgets in je webshop (popups, calculator, favorieten) veranderen niet; die volgen de instellingen per app.
 
 ## 1. Minder aandacht voor apps die niet actief zijn
 
@@ -61,6 +72,8 @@ Waar het komt:
 - **Conversie-boost, Cross-sell & combideals, Diensten bijboeken** (binnenkort): een tabblad "Toepassen op" in de lege opzet, zodat de plek vastligt. Het blok wordt daar aangesloten zodra de app zelf gebouwd wordt.
 
 ## Technische details
+
+- Stijl: de kleur-, rand- en afrondingswaarden in `src/styles.css` vervangen door de waarden hierboven; vaste indigo- en schaduwklassen in pagina's en onderdelen omzetten naar deze waarden. Controle met schermafbeeldingen van inlogscherm, dashboard en een app-pagina, op telefoon en desktop.
 
 - `src/lib/apps-catalog.ts`: hernoemen, samengevoegde items verwijderen (`smart-faq`, `product-bundles`, `filter-by-stock`), `APP_TABS` bijwerken. Oude adressen van verwijderde apps verwijzen door naar de app waarin ze zijn opgegaan.
 - `src/components/app-shell.tsx`: groepering actief / beschikbaar / binnenkort, inklapbare groep, gedimde stijlen via bestaande sidebar-tokens.
