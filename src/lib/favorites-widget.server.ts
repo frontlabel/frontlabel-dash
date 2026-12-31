@@ -6,7 +6,12 @@ export function buildFavoritesScript(
 ) {
   const parsed = FavoritesSettings.safeParse({ ...FAVORITES_DEFAULTS, ...settings });
   const s = parsed.success ? parsed.data : FAVORITES_DEFAULTS;
-  return `(${favoritesWidget.toString()})(${JSON.stringify({ ...s, shopId, endpoint: origin + "/api/public/favorites" }).replace(/</g, "\\u003c")});`;
+  // Development/build transforms add naming helpers to nested functions. Those
+  // helpers live in the server module, not in the storefront's script scope.
+  const source = favoritesWidget.toString();
+  const helpers = [...new Set(source.match(/\b__name\d*\b/g) ?? [])];
+  const declarations = helpers.map((name) => `const ${name} = (fn) => fn;`).join("\n");
+  return `(function(){${declarations}\n(${source})(${JSON.stringify({ ...s, shopId, endpoint: origin + "/api/public/favorites" }).replace(/</g, "\\u003c")});})();`;
 }
 /** Serialized into the single storefront script; no browser work runs during SSR. */
 function favoritesWidget(s: {
