@@ -86,6 +86,15 @@ export const APPS_CATALOG: AppDefinition[] = [
     image: productOptimizerImg,
   },
   {
+    slug: "reviews",
+    name: "Reviews",
+    tagline: "Vraag reviews aan voor je producten en je shop",
+    description:
+      "Binnenkort beschikbaar. Nodig klanten na hun aankoop uit om een review te schrijven over hun producten en over je shop.",
+    category: "Conversie",
+    status: "coming-soon",
+  },
+  {
     slug: "tile-calculator",
     name: "Vloer & wand calculator",
     tagline: "Bereken benodigde hoeveelheid voor tegels, laminaat, tapijt, behang of verf",
@@ -188,6 +197,13 @@ export const APP_TABS: Record<string, { id: string; label: string }[]> = {
     { id: "detail", label: "Product detail" },
     { id: "specs", label: "Specificaties" },
     { id: "images", label: "Afbeeldingen" },
+    { id: "settings", label: "Instellingen" },
+  ],
+  reviews: [
+    { id: "overview", label: "Overzicht" },
+    { id: "products", label: "Productreviews" },
+    { id: "shop", label: "Shopreviews" },
+    { id: "email", label: "E-mail uitnodiging" },
     { id: "settings", label: "Instellingen" },
   ],
   "tile-calculator": [

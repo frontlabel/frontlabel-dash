@@ -45,6 +45,7 @@ import { Route as AuthenticatedShopsShopIdAppsBackInStockRouteImport } from './r
 import { Route as AuthenticatedShopsShopIdAppsFavoritesRouteImport } from './routes/_authenticated/shops.$shopId.apps.favorites'
 import { Route as AuthenticatedShopsShopIdAppsPriceAlertRouteImport } from './routes/_authenticated/shops.$shopId.apps.price-alert'
 import { Route as AuthenticatedShopsShopIdAppsProductOptimizerRouteImport } from './routes/_authenticated/shops.$shopId.apps.product-optimizer'
+import { Route as AuthenticatedShopsShopIdAppsReviewsRouteImport } from './routes/_authenticated/shops.$shopId.apps.reviews'
 import { Route as AuthenticatedShopsShopIdAppsTileCalculatorRouteImport } from './routes/_authenticated/shops.$shopId.apps.tile-calculator'
 
 const IndexRoute = IndexRouteImport.update({
@@ -242,6 +243,12 @@ const AuthenticatedShopsShopIdAppsProductOptimizerRoute =
     path: '/product-optimizer',
     getParentRoute: () => AuthenticatedShopsShopIdAppsRoute,
   } as any)
+const AuthenticatedShopsShopIdAppsReviewsRoute =
+  AuthenticatedShopsShopIdAppsReviewsRouteImport.update({
+    id: '/reviews',
+    path: '/reviews',
+    getParentRoute: () => AuthenticatedShopsShopIdAppsRoute,
+  } as any)
 const AuthenticatedShopsShopIdAppsTileCalculatorRoute =
   AuthenticatedShopsShopIdAppsTileCalculatorRouteImport.update({
     id: '/tile-calculator',
@@ -285,6 +292,7 @@ export interface FileRoutesByFullPath {
   '/shops/$shopId/apps/favorites': typeof AuthenticatedShopsShopIdAppsFavoritesRoute
   '/shops/$shopId/apps/price-alert': typeof AuthenticatedShopsShopIdAppsPriceAlertRoute
   '/shops/$shopId/apps/product-optimizer': typeof AuthenticatedShopsShopIdAppsProductOptimizerRoute
+  '/shops/$shopId/apps/reviews': typeof AuthenticatedShopsShopIdAppsReviewsRoute
   '/shops/$shopId/apps/tile-calculator': typeof AuthenticatedShopsShopIdAppsTileCalculatorRoute
 }
 export interface FileRoutesByTo {
@@ -322,6 +330,7 @@ export interface FileRoutesByTo {
   '/shops/$shopId/apps/favorites': typeof AuthenticatedShopsShopIdAppsFavoritesRoute
   '/shops/$shopId/apps/price-alert': typeof AuthenticatedShopsShopIdAppsPriceAlertRoute
   '/shops/$shopId/apps/product-optimizer': typeof AuthenticatedShopsShopIdAppsProductOptimizerRoute
+  '/shops/$shopId/apps/reviews': typeof AuthenticatedShopsShopIdAppsReviewsRoute
   '/shops/$shopId/apps/tile-calculator': typeof AuthenticatedShopsShopIdAppsTileCalculatorRoute
 }
 export interface FileRoutesById {
@@ -362,6 +371,7 @@ export interface FileRoutesById {
   '/_authenticated/shops/$shopId/apps/favorites': typeof AuthenticatedShopsShopIdAppsFavoritesRoute
   '/_authenticated/shops/$shopId/apps/price-alert': typeof AuthenticatedShopsShopIdAppsPriceAlertRoute
   '/_authenticated/shops/$shopId/apps/product-optimizer': typeof AuthenticatedShopsShopIdAppsProductOptimizerRoute
+  '/_authenticated/shops/$shopId/apps/reviews': typeof AuthenticatedShopsShopIdAppsReviewsRoute
   '/_authenticated/shops/$shopId/apps/tile-calculator': typeof AuthenticatedShopsShopIdAppsTileCalculatorRoute
 }
 export interface FileRouteTypes {
@@ -402,6 +412,7 @@ export interface FileRouteTypes {
     | '/shops/$shopId/apps/favorites'
     | '/shops/$shopId/apps/price-alert'
     | '/shops/$shopId/apps/product-optimizer'
+    | '/shops/$shopId/apps/reviews'
     | '/shops/$shopId/apps/tile-calculator'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -439,6 +450,7 @@ export interface FileRouteTypes {
     | '/shops/$shopId/apps/favorites'
     | '/shops/$shopId/apps/price-alert'
     | '/shops/$shopId/apps/product-optimizer'
+    | '/shops/$shopId/apps/reviews'
     | '/shops/$shopId/apps/tile-calculator'
   id:
     | '__root__'
@@ -478,6 +490,7 @@ export interface FileRouteTypes {
     | '/_authenticated/shops/$shopId/apps/favorites'
     | '/_authenticated/shops/$shopId/apps/price-alert'
     | '/_authenticated/shops/$shopId/apps/product-optimizer'
+    | '/_authenticated/shops/$shopId/apps/reviews'
     | '/_authenticated/shops/$shopId/apps/tile-calculator'
   fileRoutesById: FileRoutesById
 }
@@ -758,6 +771,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedShopsShopIdAppsProductOptimizerRouteImport
       parentRoute: typeof AuthenticatedShopsShopIdAppsRoute
     }
+    '/_authenticated/shops/$shopId/apps/reviews': {
+      id: '/_authenticated/shops/$shopId/apps/reviews'
+      path: '/reviews'
+      fullPath: '/shops/$shopId/apps/reviews'
+      preLoaderRoute: typeof AuthenticatedShopsShopIdAppsReviewsRouteImport
+      parentRoute: typeof AuthenticatedShopsShopIdAppsRoute
+    }
     '/_authenticated/shops/$shopId/apps/tile-calculator': {
       id: '/_authenticated/shops/$shopId/apps/tile-calculator'
       path: '/tile-calculator'
@@ -785,6 +805,7 @@ interface AuthenticatedShopsShopIdAppsRouteChildren {
   AuthenticatedShopsShopIdAppsFavoritesRoute: typeof AuthenticatedShopsShopIdAppsFavoritesRoute
   AuthenticatedShopsShopIdAppsPriceAlertRoute: typeof AuthenticatedShopsShopIdAppsPriceAlertRoute
   AuthenticatedShopsShopIdAppsProductOptimizerRoute: typeof AuthenticatedShopsShopIdAppsProductOptimizerRoute
+  AuthenticatedShopsShopIdAppsReviewsRoute: typeof AuthenticatedShopsShopIdAppsReviewsRoute
   AuthenticatedShopsShopIdAppsTileCalculatorRoute: typeof AuthenticatedShopsShopIdAppsTileCalculatorRoute
 }
 
@@ -800,6 +821,8 @@ const AuthenticatedShopsShopIdAppsRouteChildren: AuthenticatedShopsShopIdAppsRou
       AuthenticatedShopsShopIdAppsPriceAlertRoute,
     AuthenticatedShopsShopIdAppsProductOptimizerRoute:
       AuthenticatedShopsShopIdAppsProductOptimizerRoute,
+    AuthenticatedShopsShopIdAppsReviewsRoute:
+      AuthenticatedShopsShopIdAppsReviewsRoute,
     AuthenticatedShopsShopIdAppsTileCalculatorRoute:
       AuthenticatedShopsShopIdAppsTileCalculatorRoute,
   }
