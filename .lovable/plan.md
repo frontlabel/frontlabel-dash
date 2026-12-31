@@ -8,7 +8,7 @@ De hele app na inloggen en het inlogscherm krijgen de stijl van het voorbeeld:
 - Het blauw alleen voor focus, links en de ene belangrijkste knop per scherm; overige knoppen worden zacht grijs of zacht blauw (#D5E2F7), zoals "Cancel" en "Continue" in het voorbeeld.
 - Lettertype blijft Inter; koppen halfvet, lopende tekst normaal, met de maten uit het voorbeeld (paginatitel 36px, sectie 30px, kaarttitel 24px, bediening 14px).
 - Vormen: rondere knoppen, velden en kaarten; kaarten vlak in plaats van met schaduw.
-- Menu: SIDEBAR_KEUZE
+- Menu: licht, zoals het voorbeeld, in dezelfde lichte tint als de pagina (#F5F5F5), met donkere tekst (#181818). De geselecteerde pagina krijgt een zachte blauwe achtergrond (#D5E2F7); gedempte apps blijven leesbaar en krijgen bij aanwijzen donkere tekst op een subtiele achtergrond.
 - De widgets in je webshop (popups, calculator, favorieten) veranderen niet; die volgen de instellingen per app.
 
 ## 1. Minder aandacht voor apps die niet actief zijn
@@ -19,7 +19,7 @@ Het menu onder "Apps" krijgt drie groepen in plaats van een lange lijst:
 
 ```text
 APPS
-  ● Favorieten              <- actief: wit, volle sterkte, groene stip
+  ● Favorieten              <- actief: donkere tekst, volle sterkte, groene stip
   ● 18+ Verificatie
   ● Vloer & wand calculator
 
@@ -34,7 +34,7 @@ APPS
 
 - Actief: zoals nu, met icoon en groene stip.
 - Geinstalleerd maar uit: normale tekst met grijze stip, direct onder de actieve apps.
-- Beschikbaar (niet geactiveerd): lichtere tekst, geen icoon, compactere regel. Bij aanwijzen wordt de tekst weer wit.
+- Beschikbaar (niet geactiveerd): gedempte, goed leesbare tekst, geen icoon, compactere regel. Bij aanwijzen wordt de tekst donker op een subtiele achtergrond.
 - Binnenkort: een inklapbare groep die standaard dicht is. Het woord "binnenkort" achter elke regel verdwijnt, het kopje zegt het al. De groep klapt vanzelf open als je op zo'n app-pagina bent.
 - Het overzicht met app-kaarten volgt dezelfde rangorde: actieve apps bovenaan in volle kleur, "Binnenkort" in een eigen, rustiger blok onderaan met gedempte kaarten.
 
