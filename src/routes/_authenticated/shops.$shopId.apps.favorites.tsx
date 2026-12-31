@@ -1,3 +1,5 @@
+import { AppButtonStyleField } from "@/components/app-button-style-field";
+import { appButtonAppearance } from "@/lib/app-button-style";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -187,8 +189,9 @@ function FavoritesPage() {
                     onChange={(e) => update("emptyText", e.target.value)}
                   />
                 </div>
+                <AppButtonStyleField value={settings.buttonStyle} color={settings.buttonColor} onChange={(value) => update("buttonStyle", value)} />
                 <div>
-                  <Label htmlFor="favorites-color">Knopkleur</Label>
+                  <Label htmlFor="favorites-color">Knopkleur (optioneel)</Label>
                   <Input
                     id="favorites-color"
                     type="color"
@@ -227,6 +230,7 @@ function FavoritesPage() {
               Live voorbeeld · {settings.displayMode === "drawer" ? "Zijpaneel" : "Popup"}
             </p>
             <div className="rounded-lg border border-border p-6">
+              <Button type="button" className="mb-6 h-auto rounded-full py-3" style={appButtonAppearance(settings.buttonStyle, settings.buttonColor)}>Toevoegen aan favorieten</Button>
               <Heart className="size-6 mb-4 text-muted-foreground" />
               <h2 className="text-xl font-semibold">{settings.title}</h2>
               <p className="mt-4 text-sm text-muted-foreground">{settings.emptyText}</p>

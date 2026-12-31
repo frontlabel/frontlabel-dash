@@ -1,3 +1,5 @@
+import { AppButtonStyleField } from "@/components/app-button-style-field";
+import { appButtonAppearance, type AppButtonStyle } from "@/lib/app-button-style";
 import { createFileRoute, Link , useNavigate} from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { TargetingPicker } from "@/components/targeting-picker";
@@ -35,6 +37,7 @@ interface FloorCalculatorSettings {
   targeting: Targeting;
   buttonText: string;
   buttonColor: string;
+  buttonStyle: AppButtonStyle;
   calcMode: CalcMode;
   productName: string;
   packageName: string;
@@ -59,6 +62,7 @@ const DEFAULTS: FloorCalculatorSettings = {
   targeting: DEFAULT_TARGETING,
   buttonText: "Bereken hoeveel je nodig hebt",
   buttonColor: "#111827",
+  buttonStyle: "secondary",
   calcMode: "package",
   productName: "Tegels",
   packageName: "dozen",
@@ -296,8 +300,9 @@ function WidgetTab({
               <Label htmlFor="btnText">Knoptekst</Label>
               <Input id="btnText" value={settings.buttonText} onChange={(e) => update("buttonText", e.target.value)} />
             </div>
+            <AppButtonStyleField value={settings.buttonStyle} color={settings.buttonColor} onChange={(value) => update("buttonStyle", value)} />
             <div className="space-y-2">
-              <Label>Knopkleur</Label>
+              <Label>Knopkleur (optioneel)</Label>
               <div className="flex gap-2 items-center">
                 <input
                   type="color"
@@ -611,20 +616,21 @@ function PreviewTab({ settings }: { settings: FloorCalculatorSettings }) {
         <SectionCard className="p-5 space-y-4">
           <h3 className="text-lg font-semibold">{settings.heading}</h3>
           <p className="text-sm text-muted-foreground">{settings.intro}</p>
-          <div className={cn("grid gap-3", settings.displayMode === "inline" ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2")}>
+          <p className="text-xs text-muted-foreground">In de webshop volgen de veldranden automatisch je shopthema.</p>
+          <div className="grid max-w-[22rem] grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3">
             <div className="space-y-1.5">
               <Label className="text-xs">Lengte (m)</Label>
-              <Input value={length} onChange={(e) => setLength(e.target.value)} />
+              <Input aria-label="Lengte (m)" className="w-40 max-w-full min-h-11" value={length} onChange={(e) => setLength(e.target.value)} />
             </div>
             <div className="space-y-1.5">
               <Label className="text-xs">Breedte (m)</Label>
-              <Input value={width} onChange={(e) => setWidth(e.target.value)} />
+              <Input aria-label="Breedte (m)" className="w-40 max-w-full min-h-11" value={width} onChange={(e) => setWidth(e.target.value)} />
             </div>
             <div className="space-y-1.5">
               <Label className="text-xs">Snijverlies (%)</Label>
-              <Input value={margin} onChange={(e) => setMargin(e.target.value)} />
+              <Input aria-label="Snijverlies (%)" className="w-40 max-w-full min-h-11" value={margin} onChange={(e) => setMargin(e.target.value)} />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 col-span-full">
               <Label className="text-xs">Productinfo</Label>
               <Input
                 value={
@@ -710,8 +716,8 @@ function PreviewTab({ settings }: { settings: FloorCalculatorSettings }) {
             <div className="text-sm text-muted-foreground">{settings.currencySymbol}34,95 per m²</div>
             {settings.displayMode !== "inline" && <button
               type="button"
-              className="w-full rounded-md py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-              style={{ backgroundColor: settings.buttonColor }}
+              className="w-full rounded-full py-3 text-sm font-medium transition-opacity hover:opacity-90"
+              style={appButtonAppearance(settings.buttonStyle, settings.buttonColor)}
             >
               <Calculator className="inline h-4 w-4 mr-1" />
               {settings.buttonText}

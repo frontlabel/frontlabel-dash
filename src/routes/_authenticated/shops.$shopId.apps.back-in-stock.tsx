@@ -1,3 +1,5 @@
+import { AppButtonStyleField } from "@/components/app-button-style-field";
+import { appButtonAppearance, type AppButtonStyle } from "@/lib/app-button-style";
 import { createFileRoute, Link , useNavigate} from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -60,6 +62,7 @@ const APP_SLUG = "back-in-stock";
 interface BackInStockSettings {
   buttonText: string;
   buttonColor: string;
+  buttonStyle: AppButtonStyle;
   newsletterOptIn: boolean;
   emailSubject: string;
   brandColor: string;
@@ -71,6 +74,7 @@ interface BackInStockSettings {
 const DEFAULTS: BackInStockSettings = {
   buttonText: "Meld me wanneer beschikbaar",
   buttonColor: "#111827",
+  buttonStyle: "secondary",
   newsletterOptIn: true,
   emailSubject: "Goed nieuws — {product} is weer op voorraad!",
   brandColor: "#111827",
@@ -346,8 +350,9 @@ function BackInStockPage() {
                     onChange={(e) => update("buttonText", e.target.value)}
                   />
                 </div>
+                <AppButtonStyleField value={settings.buttonStyle} color={settings.buttonColor} onChange={(value) => update("buttonStyle", value)} />
                 <div className="space-y-2">
-                  <Label>Knopkleur</Label>
+                  <Label>Knopkleur (optioneel)</Label>
                   <div className="flex gap-2 items-center">
                     <input
                       type="color"
@@ -405,8 +410,8 @@ function BackInStockPage() {
                   <div className="mt-5 space-y-3">
                     <button
                       type="button"
-                      className="w-full rounded-md py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
-                      style={{ backgroundColor: buttonColor }}
+                      className="w-full rounded-full py-3 text-sm font-medium transition-opacity hover:opacity-90"
+                      style={appButtonAppearance(settings.buttonStyle, buttonColor)}
                     >
                       {buttonText || "Meld me wanneer beschikbaar"}
                     </button>

@@ -13,3 +13,8 @@
 
 ## Wacht op eigenaar
 - [ ] Eigen favorietenpagina in de webshop controleren: wacht op het aanmaken van deze optionele pagina door de eigenaar.
+
+## Knopstijlen en compacte calculatorvelden
+- [x] Knopstijlkeuze, secundaire standaard en waarschuwing bij Primair in vier apps.
+- [x] Compacte calculatorvelden met automatisch overgenomen shopranden.
+- [x] Tests en controles op desktop en mobiel.

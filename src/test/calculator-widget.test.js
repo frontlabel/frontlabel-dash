@@ -2,7 +2,7 @@ import { test, expect } from "bun:test";
 import { runInNewContext } from "node:vm";
 import { buildTileCalculatorScript } from "../lib/widget-scripts.server";
 
-function storefront(settings, applies = true, hasCart = true) {
+function storefront(settings, applies = true, hasCart = true, theme = null) {
   const elements = [];
   function element(tag) {
     const attributes = {}, listeners = {}, classes = new Set();
@@ -24,11 +24,12 @@ function storefront(settings, applies = true, hasCart = true) {
   fields['input[name="product"]'] = { value: "30" };
   const body = element("body"), root = element("html"), form = element("form"); body.appendChild(form);
   const options = element("div"), cartRow = element("div"), cart = element("button");
+  if (theme) form.querySelectorAll = () => [{ classList: { contains: () => false }, getClientRects: () => [{}] }];
   form.appendChild(options); if(hasCart) { form.appendChild(cartRow); cartRow.appendChild(cart); }
   const document = { readyState: "complete", body, documentElement: root, head: element("head"), createElement: element,
     getElementById: () => form, querySelector: () => null };
   runInNewContext(buildTileCalculatorScript(settings, "285f5ab4-692c-4b3a-9e17-ded5f2797064", "https://app.example"), {
-    window: {}, document, fetch: async () => ({ ok: true, json: async () => ({ applies }) }),
+    window: theme ? { getComputedStyle: () => theme } : {}, document, fetch: async () => ({ ok: true, json: async () => ({ applies }) }),
   });
   return { elements, fields, root, body, form, options, cartRow };
 }
@@ -65,4 +66,24 @@ test("Inline toont geen formulier op een uitgesloten product", async () => {
   const page = storefront({ displayMode: "inline", targeting: { mode: "all", excludedProductIds: ["30"] } }, false);
   await new Promise(resolve => setTimeout(resolve, 0));
   expect(page.elements.some(e => e.className.includes("slbl-tc-inline"))).toBe(false);
+});
+
+test("Calculator neemt de randstijl van de shop over, onafhankelijk van de knopkleur", () => {
+  const theme = { visibility: "visible", display: "block", borderRadius: "18px", color: "rgb(24, 48, 74)", backgroundColor: "rgb(238, 243, 248)" };
+  for (const edge of ["Top", "Right", "Bottom", "Left"]) {
+    theme["border" + edge + "Width"] = "3px";
+    theme["border" + edge + "Style"] = "dashed";
+    theme["border" + edge + "Color"] = "rgb(30, 90, 150)";
+  }
+  const page = storefront({ displayMode: "inline", buttonColor: "#FF8800" }, true, true, theme);
+  const css = page.elements.find(e => e.tag === "style").textContent;
+  expect(css).toContain("border-top:3px dashed rgb(30, 90, 150)");
+  expect(css).toContain("border-radius:18px");
+});
+
+test("Zonder shopveld gebruikt de calculator een neutrale rand en compacte velden", () => {
+  const page = storefront({ displayMode: "inline", buttonColor: "#FF8800" });
+  const css = page.elements.find(e => e.tag === "style").textContent;
+  expect(css).toContain("border:1px solid #dedede");
+  expect(css).toContain("width:10rem;max-width:100%");
 });

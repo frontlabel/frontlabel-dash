@@ -1,5 +1,6 @@
 // Server-only: bouwt JS-bodies voor shoplabel widgets.
 // Niet importeren in client code.
+import { appButtonCss } from "./app-button-style";
 
 const AV_DEFAULTS = {
   minAge: 18,
@@ -99,6 +100,7 @@ export function buildBackInStockScript(rawSettings: Record<string, unknown>, sho
     shopId,
     endpoint: `${origin}/api/public/back-in-stock/signup`,
     stockEndpoint: `${origin}/api/public/back-in-stock/stock`,
+    buttonCss: appButtonCss(".slbl-bis-btn:not(.slbl-bis-submit)", rawSettings["buttonStyle"], String(s.buttonColor)),
   });
   return `(function(){
   if (window.__shoplabelBIS) return; window.__shoplabelBIS = true;
@@ -163,7 +165,7 @@ export function buildBackInStockScript(rawSettings: Record<string, unknown>, sho
   }
   function inject(anchor){
     if(document.querySelector(".slbl-bis-wrap"))return;
-    var css=".slbl-bis-btn{display:block;width:100%;border:0;cursor:pointer;background:"+s.buttonColor+";color:#fff;padding:10px 14px;border-radius:6px;font:inherit;font-weight:600;margin-top:10px}"
+    var css=s.buttonCss+".slbl-bis-btn{display:block;width:100%;font-weight:600;margin-top:10px}"
       +".slbl-bis-form{display:flex;gap:14px;flex-direction:column;font-family:system-ui,sans-serif}"
       +".slbl-bis-inp{font:inherit;padding:14px 16px;border:2px solid "+s.buttonColor+";border-radius:12px;outline:none;color:#1e2a4a;background:#fff;width:100%;box-sizing:border-box}"
       +".slbl-bis-inp::placeholder{color:#9ca3af}"
@@ -270,6 +272,7 @@ export function buildPriceAlertScript(rawSettings: Record<string, unknown>, shop
     ...s,
     shopId,
     endpoint: `${origin}/api/public/price-alert/signup`,
+    buttonCss: appButtonCss(".slbl-pa-btn:not(.slbl-pa-submit)", rawSettings["buttonStyle"], String(s.buttonColor)),
   });
   return `(function(){
   if (window.__shoplabelPA) return; window.__shoplabelPA = true;
@@ -307,7 +310,7 @@ export function buildPriceAlertScript(rawSettings: Record<string, unknown>, shop
   }
   function inject(anchor){
     if(document.querySelector(".slbl-pa-wrap"))return;
-    var css=".slbl-pa-btn{display:block;width:100%;border:0;cursor:pointer;background:"+s.buttonColor+";color:#fff;padding:10px 14px;border-radius:6px;font:inherit;font-weight:600;margin-top:10px}"
+    var css=s.buttonCss+".slbl-pa-btn{display:block;width:100%;font-weight:600;margin-top:10px}"
       +".slbl-pa-row{display:flex;gap:10px;align-items:stretch;font-family:system-ui,sans-serif;margin-bottom:14px}"
       +".slbl-pa-inp{font:inherit;padding:14px 16px;border:2px solid "+s.buttonColor+";border-radius:12px;outline:none;color:#1e2a4a;background:#fff;flex:1;min-width:0;box-sizing:border-box}"
       +".slbl-pa-inp::placeholder{color:#9ca3af}"
@@ -410,7 +413,7 @@ const TC_DEFAULTS = {
 
 export function buildTileCalculatorScript(rawSettings: Record<string, unknown>, shopId = "", origin = ""): string {
   const s = { ...TC_DEFAULTS, ...rawSettings } as typeof TC_DEFAULTS;
-  const payload = JSON.stringify(s);
+  const payload = JSON.stringify({ ...s, buttonCss: appButtonCss(".slbl-tc-btn:not(.slbl-tc-calc),.slbl-tc-inline .slbl-tc-calc", rawSettings["buttonStyle"], String(s.buttonColor)) });
   return `(function(){
   if (window.__shoplabelTC) return; window.__shoplabelTC = true;
   var s = ${payload};
@@ -508,18 +511,45 @@ export function buildTileCalculatorScript(rawSettings: Record<string, unknown>, 
     return '';
   }
 
+  function themeFieldCss(){
+    if(typeof window.getComputedStyle!=="function")return "";
+    var form=document.getElementById("product_configure_form");
+    if(!form || !form.querySelectorAll)return "";
+    var candidates=form.querySelectorAll('input:not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),select');
+    var reference=null;
+    for(var i=0;i<candidates.length;i++){
+      var field=candidates[i];
+      if(field.classList.contains("slbl-tc-inp") || field.disabled || !field.getClientRects().length)continue;
+      var style=window.getComputedStyle(field);
+      var usable=["Top","Right","Bottom","Left"].some(function(edge){return parseFloat(style["border"+edge+"Width"])>0 && style["border"+edge+"Style"]!=="none";});
+      if(style.visibility!=="hidden" && style.display!=="none" && usable){reference=style;break;}
+    }
+    if(!reference)return "";
+    var css="",hasBorder=false;
+    ["Top","Right","Bottom","Left"].forEach(function(edge){
+      var width=reference["border"+edge+"Width"],kind=reference["border"+edge+"Style"],color=reference["border"+edge+"Color"];
+      if(parseFloat(width)>0 && kind!=="none" && color!=="transparent" && color!=="rgba(0, 0, 0, 0)")hasBorder=true;
+      css+="border-"+edge.toLowerCase()+":"+width+" "+kind+" "+color+";";
+    });
+    if(!hasBorder)return "";
+    css+="border-radius:"+reference.borderRadius+";";
+    var appearance="color:"+reference.color+";";
+    if(reference.backgroundColor!=="rgba(0, 0, 0, 0)" && reference.backgroundColor!=="transparent")appearance+="background:"+reference.backgroundColor+";";
+    return ".slbl-tc-inp{"+css+"}.slbl-tc-inp:not(:disabled){"+appearance+"}.slbl-tc-inp:disabled{border-color:#e5e7eb}";
+  }
   function inject(anchor){
     if(document.querySelector(".slbl-tc-wrap"))return;
-    var css=".slbl-tc-btn{display:block;width:100%;border:0;cursor:pointer;background:"+s.buttonColor+";color:#fff;padding:10px 14px;border-radius:6px;font:inherit;font-weight:600;margin-top:10px}"
+    var css=".slbl-tc-btn{display:block;width:100%;border:0;cursor:pointer;background:"+s.buttonColor+";color:#fff;padding:12px 16px;border-radius:9999px;font:inherit;font-weight:600;margin-top:10px}"
       +".slbl-tc-ov{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.55);font-size:inherit;font-family:system-ui,sans-serif}"
       +".slbl-tc-md{width:100%;max-width:480px;background:#fff;color:#1e2a4a;border-radius:14px;padding:40px 40px 28px;box-shadow:0 25px 70px rgba(0,0,0,.35);position:relative;text-align:center}"
       +".slbl-tc-md p{margin:0 0 22px;font-size:inherit;color:#6b7280;line-height:1.5;text-align:left}"
       +".slbl-tc-x{position:absolute;top:14px;right:18px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#9ca3af;padding:4px}"
       +".slbl-tc-x:hover{color:#4b5563}"
-      +".slbl-tc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;text-align:left}"
+      +".slbl-tc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));max-width:22rem;gap:12px;margin-bottom:16px;text-align:left}"
       +".slbl-tc-field{display:flex;flex-direction:column;gap:6px}"
       +".slbl-tc-field label{font-size:inherit;color:#6b7280;font-weight:600}"
-      +".slbl-tc-inp{font:inherit;padding:12px 14px;border:2px solid "+s.buttonColor+";border-radius:12px;outline:none;color:#1e2a4a;background:#fff;width:100%;box-sizing:border-box}"
+      +".slbl-tc-inp{font:inherit;padding:12px 14px;border:1px solid #dedede;border-radius:6px;color:#181818;background:#fff;width:10rem;max-width:100%;min-height:44px;box-sizing:border-box}"
+      +".slbl-tc-info{width:100%}.slbl-tc-product-field{grid-column:1/-1}.slbl-tc-inp:focus-visible{outline:2px solid currentColor;outline-offset:2px}"
       +".slbl-tc-inp:disabled{background:#f8fafc;color:#6b7280;border-color:#e5e7eb}"
       +".slbl-tc-inp::placeholder{color:#9ca3af}"
       +".slbl-tc-calc{background:"+s.buttonColor+"!important;border-radius:12px!important;padding:14px 16px!important;margin-top:0!important}"
@@ -533,9 +563,9 @@ export function buildTileCalculatorScript(rawSettings: Record<string, unknown>, 
       +".slbl-tc-ov.slbl-drawer .slbl-tc-md{max-width:540px;width:100%;height:100%;max-height:100%;border-radius:0;padding:56px 40px 40px;overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.25);animation:slbl-tc-slide .28s ease-out}"
       +"@keyframes slbl-tc-slide{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}"
       +".slbl-tc-inline{max-width:none;box-sizing:border-box;box-shadow:none;border:1px solid #e5e7eb;padding:24px;margin-top:16px;text-align:left;font:inherit}"
-      +".slbl-tc-field{min-width:0}.slbl-tc-md{box-sizing:border-box}.slbl-tc-inline h3{margin-top:0}"
-      +"@media(max-width:480px){.slbl-tc-inline{padding:18px}.slbl-tc-inline .slbl-tc-grid{grid-template-columns:1fr}.slbl-tc-res-row{gap:12px}}"
-      +"html.slbl-tc-locked,body.slbl-tc-locked{overflow:hidden!important}";
+      +".slbl-tc-field{min-width:0}.slbl-tc-md{box-sizing:border-box}.slbl-tc-ov:not(.slbl-drawer) .slbl-tc-md{max-height:calc(100dvh - 32px);overflow-y:auto}.slbl-tc-inline h3{margin-top:0}"
+      +"@media(max-width:480px){.slbl-tc-inline{padding:18px}.slbl-tc-res-row{gap:12px}}"
+      +"html.slbl-tc-locked,body.slbl-tc-locked{overflow:hidden!important}"+s.buttonCss+themeFieldCss();
     var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
     var wrap=document.createElement("div");wrap.className="slbl-tc-wrap";
 
@@ -554,7 +584,7 @@ export function buildTileCalculatorScript(rawSettings: Record<string, unknown>, 
         +'<div class="slbl-tc-field"><label for="slbl-tc-len">Lengte (m)</label><input id="slbl-tc-len" type="text" inputmode="decimal" class="slbl-tc-inp slbl-tc-len" placeholder="bv. 4,5"></div>'
         +'<div class="slbl-tc-field"><label for="slbl-tc-wid">Breedte (m)</label><input id="slbl-tc-wid" type="text" inputmode="decimal" class="slbl-tc-inp slbl-tc-wid" placeholder="bv. 3,2"></div>'
         +'<div class="slbl-tc-field"><label for="slbl-tc-mar">Snijverlies (%)</label><input id="slbl-tc-mar" type="number" min="0" max="50" class="slbl-tc-inp slbl-tc-mar" value="'+s.marginPct+'"></div>'
-        +'<div class="slbl-tc-field"><label for="slbl-tc-info">Product</label><input id="slbl-tc-info" type="text" class="slbl-tc-inp slbl-tc-info" value="'+infoLabel()+'" disabled></div>'
+        +'<div class="slbl-tc-field slbl-tc-product-field"><label for="slbl-tc-info">Product</label><input id="slbl-tc-info" type="text" class="slbl-tc-inp slbl-tc-info" value="'+infoLabel()+'" disabled></div>'
         +'</div>'
         +'<button type="button" class="slbl-tc-btn slbl-tc-calc">Bereken</button>'
         +'<div class="slbl-tc-res" style="display:none"></div>'

@@ -1,3 +1,5 @@
+import { AppButtonStyleField } from "@/components/app-button-style-field";
+import { appButtonAppearance, type AppButtonStyle } from "@/lib/app-button-style";
 import { createFileRoute, Link , useNavigate} from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -57,6 +59,7 @@ const APP_SLUG = "price-alert";
 interface PriceAlertSettings {
   buttonText: string;
   buttonColor: string;
+  buttonStyle: AppButtonStyle;
   newsletterOptIn: boolean;
   emailSubject: string;
   brandColor: string;
@@ -69,6 +72,7 @@ interface PriceAlertSettings {
 const DEFAULTS: PriceAlertSettings = {
   buttonText: "Stel een prijswaarschuwing in",
   buttonColor: "#111827",
+  buttonStyle: "secondary",
   newsletterOptIn: true,
   emailSubject: "Je streefprijs voor {product} is gehaald!",
   brandColor: "#111827",
@@ -336,8 +340,9 @@ function PriceAlertPage() {
                     onChange={(e) => update("buttonText", e.target.value)}
                   />
                 </div>
+                <AppButtonStyleField value={settings.buttonStyle} color={settings.buttonColor} onChange={(value) => update("buttonStyle", value)} />
                 <div className="space-y-2">
-                  <Label>Knopkleur</Label>
+                  <Label>Knopkleur (optioneel)</Label>
                   <div className="flex gap-2 items-center">
                     <input
                       type="color"
@@ -400,8 +405,8 @@ function PriceAlertPage() {
                   <div className="mt-5 space-y-3">
                     <button
                       type="button"
-                      className="w-full rounded-md py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
-                      style={{ backgroundColor: buttonColor }}
+                      className="w-full rounded-full py-3 text-sm font-medium transition-opacity hover:opacity-90"
+                      style={appButtonAppearance(settings.buttonStyle, buttonColor)}
                     >
                       {buttonText || "Stel een prijswaarschuwing in"}
                     </button>

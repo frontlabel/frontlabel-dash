@@ -1,8 +1,10 @@
 import { z } from "zod";
+import { type AppButtonStyle } from "./app-button-style";
 export const FAVORITES_DEFAULTS = {
   title: "Mijn favorieten",
   emptyText: "Je hebt nog geen favorieten. Voeg een product toe met het hartje.",
   buttonColor: "#5187e0",
+  buttonStyle: "secondary" as AppButtonStyle,
   displayMode: "drawer" as "drawer" | "popup",
   pageUrl: "",
 };
@@ -10,6 +12,7 @@ export const FavoritesSettings = z.object({
   title: z.string().min(1).max(100),
   emptyText: z.string().max(400),
   buttonColor: z.string().regex(/^#[0-9a-f]{6}$/i),
+  buttonStyle: z.enum(["primary", "secondary", "tertiary", "outline", "ghost"]).catch("secondary").default("secondary"),
   displayMode: z.enum(["drawer", "popup"]),
   pageUrl: z
     .string()

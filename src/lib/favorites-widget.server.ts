@@ -1,3 +1,4 @@
+import { appButtonCss } from "./app-button-style";
 import { FAVORITES_DEFAULTS, FavoritesSettings } from "./favorites";
 export function buildFavoritesScript(
   settings: Record<string, unknown>,
@@ -11,13 +12,14 @@ export function buildFavoritesScript(
   const source = favoritesWidget.toString();
   const helpers = [...new Set(source.match(/\b__name\d*\b/g) ?? [])];
   const declarations = helpers.map((name) => `const ${name} = (fn) => fn;`).join("\n");
-  return `(function(){${declarations}\n(${source})(${JSON.stringify({ ...s, shopId, endpoint: origin + "/api/public/favorites" }).replace(/</g, "\\u003c")});})();`;
+  return `(function(){${declarations}\n(${source})(${JSON.stringify({ ...s, buttonCss: appButtonCss('[data-shoplabel-favorite-product]', s.buttonStyle, s.buttonColor), shopId, endpoint: origin + "/api/public/favorites" }).replace(/</g, "\\u003c")});})();`;
 }
 /** Serialized into the single storefront script; no browser work runs during SSR. */
 function favoritesWidget(s: {
   title: string;
   emptyText: string;
   buttonColor: string;
+  buttonCss: string;
   displayMode: string;
   pageUrl: string;
   shopId: string;
@@ -114,6 +116,9 @@ function favoritesWidget(s: {
     });
     document.querySelectorAll<HTMLAnchorElement>('a[href*="/wishlistAdd/"]').forEach((a) => {
       const id = a.href.match(/\/wishlistAdd\/(\d+)/)?.[1];
+      const form = document.getElementById("product_configure_form");
+      const product = form?.querySelector<HTMLInputElement>('input[name="product"]')?.value;
+      if (form && (product === id || form.contains(a))) a.setAttribute("data-shoplabel-favorite-product", "");
       const selected = own.some((p) => p.id === id);
       a.setAttribute(
         "aria-label",
@@ -248,6 +253,7 @@ function favoritesWidget(s: {
       ".sl-fav-overlay{position:fixed;inset:0;z-index:2147483600;background:#0008;display:flex;justify-content:center;align-items:center}.sl-fav-overlay[hidden]{display:none}.sl-fav-panel{box-sizing:border-box;background:#fff;color:#18191d;width:min(600px,100%);max-height:90dvh;overflow:auto;padding:32px;border-radius:12px;font:inherit}.sl-fav-drawer{justify-content:flex-end;align-items:stretch}.sl-fav-drawer .sl-fav-panel{max-height:100dvh;border-radius:0}.sl-fav-panel h2{font-size:1.5rem;margin:0 0 24px}.sl-fav-panel p{font-size:.875rem}.sl-fav-panel button{cursor:pointer;padding:12px 16px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;color:#18191d;font:inherit}.sl-fav-item{display:flex;align-items:center;gap:16px;border-bottom:1px solid #e5e7eb;padding:16px 0}.sl-fav-item img{object-fit:contain;flex-shrink:0}.sl-fav-item div{flex:1;min-width:0}.sl-fav-item a{color:inherit;font-weight:600}.sl-fav-item button{font-size:.875rem}.sl-fav-footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.sl-fav-panel input{width:100%;box-sizing:border-box}.shoplabel-favorite-active{color:" +
       s.buttonColor +
       "!important}.sl-fav-status{margin-top:16px}.sl-fav-panel [hidden]{display:none!important}@media(max-width:480px){.sl-fav-panel{padding:20px}.sl-fav-item{flex-wrap:wrap}.sl-fav-item img{width:60px;height:60px}}";
+    style.textContent += s.buttonCss + "[data-shoplabel-favorite-product][aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}";
     document.head.append(style);
     overlay = el("div");
     overlay.className = "sl-fav-overlay" + (s.displayMode === "drawer" ? " sl-fav-drawer" : "");
