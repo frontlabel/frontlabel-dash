@@ -716,9 +716,12 @@ function PreviewTab({ settings }: { settings: FloorCalculatorSettings }) {
               <Calculator className="inline h-4 w-4 mr-1" />
               {settings.buttonText}
             </button>}
+            {settings.displayMode === "inline" && calculatorPreview}
+            <button type="button" className="w-full rounded-md bg-primary py-3 text-sm font-medium text-primary-foreground">
+              In winkelwagen
+            </button>
           </div>
         </SectionCard>
-        {settings.displayMode === "inline" && calculatorPreview}
       </div>
       {settings.displayMode !== "inline" && calculatorPreview}
     </div>

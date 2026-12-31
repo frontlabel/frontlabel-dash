@@ -2,7 +2,7 @@ import { test, expect } from "bun:test";
 import { runInNewContext } from "node:vm";
 import { buildTileCalculatorScript } from "../lib/widget-scripts.server";
 
-function storefront(settings, applies = true) {
+function storefront(settings, applies = true, hasCart = true) {
   const elements = [];
   function element(tag) {
     const attributes = {}, listeners = {}, classes = new Set();
@@ -11,10 +11,10 @@ function storefront(settings, applies = true) {
       setAttribute: (k, v) => { attributes[k] = v; },
       getAttribute: k => attributes[k],
       appendChild(child) { this.children.push(child); child.parentNode = this; },
-      insertBefore(child) { this.appendChild(child); },
+      insertBefore(child, reference) { const index = this.children.indexOf(reference); if(index < 0) throw new Error("Missing reference"); this.children.splice(index, 0, child); child.parentNode = this; },
       addEventListener: (name, callback) => { listeners[name] = callback; },
       remove() { this.removed = true; }, focus() {},
-      querySelector(selector) { return fields[selector] ?? null; },
+      querySelector(selector) { return selector.startsWith('.btn-cart,') ? (hasCart ? cart : null) : fields[selector] ?? null; },
     };
     elements.push(el); return el;
   }
@@ -23,13 +23,25 @@ function storefront(settings, applies = true) {
   fields['.slbl-tc-len'].value = "4"; fields['.slbl-tc-wid'].value = "3"; fields['.slbl-tc-mar'].value = "10";
   fields['input[name="product"]'] = { value: "30" };
   const body = element("body"), root = element("html"), form = element("form"); body.appendChild(form);
+  const options = element("div"), cartRow = element("div"), cart = element("button");
+  form.appendChild(options); if(hasCart) { form.appendChild(cartRow); cartRow.appendChild(cart); }
   const document = { readyState: "complete", body, documentElement: root, head: element("head"), createElement: element,
     getElementById: () => form, querySelector: () => null };
   runInNewContext(buildTileCalculatorScript(settings, "285f5ab4-692c-4b3a-9e17-ded5f2797064", "https://app.example"), {
     window: {}, document, fetch: async () => ({ ok: true, json: async () => ({ applies }) }),
   });
-  return { elements, fields, root, body };
+  return { elements, fields, root, body, form, options, cartRow };
 }
+for (const mode of ["inline", "popup", "drawer"]) test(`${mode} staat vóór de winkelwagenrij en na de productopties`, () => {
+  const page = storefront({ displayMode: mode });
+  const wrap = page.elements.find(e => e.className === "slbl-tc-wrap");
+  expect(page.form.children).toEqual([page.options, wrap, page.cartRow]);
+});
+test("Zonder herkenbare winkelwagenknop staat de calculator vóór het productformulier", () => {
+  const page = storefront({ displayMode: "inline" }, true, false);
+  const wrap = page.elements.find(e => e.className === "slbl-tc-wrap");
+  expect(page.body.children).toEqual([wrap, page.form]);
+});
 test("Inline toont direct een formulier zonder dialoog, openingsknop of scrollblokkering", () => {
   const page = storefront({ displayMode: "inline" });
   expect(page.elements.some(e => e.className.includes("slbl-tc-inline"))).toBe(true);

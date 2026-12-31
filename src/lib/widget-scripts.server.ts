@@ -421,7 +421,15 @@ export function buildTileCalculatorScript(rawSettings: Record<string, unknown>, 
     var hook=document.querySelector("[data-shoplabel-tilecalc]");
     if(hook)return {el:hook,after:false};
     var form=document.getElementById("product_configure_form");
-    if(form)return {el:form,after:true};
+    if(form){
+      var cart=form.querySelector('.btn-cart, [data-add-to-cart], button[name="add"], button[type="submit"], input[type="submit"], a[href*="/cart/add/"]');
+      if(cart){
+        var row=cart;
+        while(row.parentNode && row.parentNode!==form)row=row.parentNode;
+        return {el:row,before:true};
+      }
+      return {el:form,before:true};
+    }
     return null;
   }
   function getProductId(){
@@ -531,7 +539,7 @@ export function buildTileCalculatorScript(rawSettings: Record<string, unknown>, 
     var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
     var wrap=document.createElement("div");wrap.className="slbl-tc-wrap";
 
-    if(anchor.after){anchor.el.parentNode.insertBefore(wrap,anchor.el.nextSibling);}
+    if(anchor.before){anchor.el.parentNode.insertBefore(wrap,anchor.el);}
     else{anchor.el.appendChild(wrap);}
     function mountCalculator(inline){
       var ov=document.createElement("div");ov.className="slbl-tc-ov";
